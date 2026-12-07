@@ -11,3 +11,5 @@ ANSVARSOMRÅDEN:
 - Varukorg i drop-down-meny (totalsumma, orderbekräftelse, +/-): Pernilla (4,5,8,10)
 - Merga git-branches: Felix
 - Kod ser ut som det ska: Elias
+- Allt ska vara på engelska! (Utom hemsidan): Alla
+- kebab-case i html/css, camelCase i js
