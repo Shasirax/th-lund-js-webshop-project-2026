@@ -2,14 +2,19 @@
 
 Group Amazing Yeah 
 
-ANSVARSOMRÅDEN:
-- Ansvarar för strukturen i html-filen och read-me-filen: Juna
-- Ansvarar för styling i CSS (med AI): Pernilla
-- Hämta produktlista med fetch + try/catch + laddningsindikator: Felix (1,6,9,10)
-- Rendera produktkort dynamiskt: Elias (1,10)
-- Sökfunktion (Filter+Sortering) i hamburgarmeny: Juna (2,3,7,10)
-- Varukorg i drop-down-meny (totalsumma, orderbekräftelse, +/-): Pernilla (4,5,8,10)
-- Merga git-branches: Felix
-- Kod ser ut som det ska: Elias
-- Allt ska vara på engelska! (Utom hemsidan): Alla
-- kebab-case i html/css, camelCase i js
+RESPONSIBILITIES:
+- Structure in html and read-me: Juna
+-Styling in CSS (with AI): Pernilla
+- Product list with fetch + try/catch + laddningsindikator: Felix (1,6,9,10)
+- Render product cards dynamically: Elias (1,10)
+- Search function (Filter+Sort) in burgermeny: Juna (2,3,7,10)
+-> Filter: Category, In Stock
+- Shopping cart in drop-down menu (totalsumma, orderbekräftelse, +/-): Pernilla (4,5,8,10)
+- Merge git-branches: Felix
+- Code looks awesome: Elias
+
+- Everything in English! (Except the page itself): Alla
+- kebab-case in html/css, camelCase in js
+- Shown on the cards:
+-> Simple card: Image, title, tags, price, stock if out
+-> Advanced card: Description, price, brand, mean review nr, stock nr, image
