@@ -4,4 +4,4 @@ Group Amazing Yeah
 
 Elias
 Pernilla
-Juna
+Juna is coding like a maniac
