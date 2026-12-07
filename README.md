@@ -3,6 +3,8 @@
 Group Amazing Yeah 
 
 Elias
+Pernilla - hello!
+Juna
 Pernilla
 Juna
 Felix
