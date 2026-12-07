@@ -6,6 +6,7 @@ Elias
 Pernilla - hello!
 Juna
 Pernilla
+Juna is coding like a maniac
 Juna
 Felix
 
