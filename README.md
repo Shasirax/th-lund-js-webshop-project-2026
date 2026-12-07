@@ -3,5 +3,5 @@
 Group Amazing Yeah 
 
 Elias
-Pernilla
+Pernilla - hello!
 Juna
