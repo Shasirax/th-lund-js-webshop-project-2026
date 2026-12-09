@@ -7,6 +7,22 @@
 	<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
+
+<header>
+    <button class="btn cart-btn" id="cart-btn">
+        Vaukog
+        <sup id="cart-count">0</sup>
+    </button>
+    <aside id="cart-sidebar">
+        <div id="cart-heading">
+            <h2>Din varukorg</h2>
+        </div>
+        <div id="cart-items"></div>
+        <p id="cart-summary"></p>
+        <button id="cart-order-btn">Beställ</button>
+    </aside>
+    <div id="order-confirmation"></div>
+</header>
 <div class="controls">
       <!-- FILTER -->
       <div class="control-item">
@@ -38,7 +54,9 @@
           <option value="rating-down">Betyg: Högt till lågt</option>
         </select>
       </div>
-    </div>
+</div>
+
+
 
 <script src="app.js"></script>
 </body>
