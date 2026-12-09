@@ -49,7 +49,7 @@ const cartSidebarEl = document.getElementById("cart-sidebar");
 const cartItemsEl = document.getElementById("cart-items");
 const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
-const cartItemQuantityEl = document.getElementById("cart-item-quantity");
+
 
 const renderCart = () => {
 	cartItemsEl.innerHTML = "";
@@ -74,16 +74,10 @@ const renderCart = () => {
 	        <p class="item-total-price">${item.totalPrice}</p> //Lower row, to the left
         </div>
         <div class="cart-quantity-control">
-        	<input
-        	id="cart-item-quantity"
-        	type="number"
-        	class="quantity-input"
-        	onchange="updateCartItem(${item.id})"
-        	value="${item.quantity}"
-        	min="0"
-        	max="${item.stock}"/>
-        	
-	        <button class="item-trash-button">🗑️</button>
+        	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
+        	<p class="item-price">${item.price}</p> //Price
+        	<button class="item-plus-button" data-id="${item.id}" type="button">+</button>
+	        <button class="item-trash-button" data-id="${item.id}" type="button">🗑️</button>
 				</div>`;
 			cartItemsEl.appendChild(card);
 		})
@@ -118,13 +112,9 @@ const addToCart = (id) => {
 	}
 }
 
-const updateCartItem = (id, quantity) => {
-	const item = cartItems
-}
-
-cartItemQuantityEl.addEventListener("change", (event) => {
-	event.target
-});
+//Button handling for item + and -, and trash button.
+//Update item quantity, total and summary
+//Create order confirmation pop-up or whatever with item handling.
 
 
 filterCategory.addEventListener("change", updateList);
