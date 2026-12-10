@@ -193,14 +193,12 @@ const renderCart = () => {
 
 const addToCart = (id) => {
   try {
-    const item = allProducts.find((e) => e.id === id);
-    const foundItemIndex = cartItems.indexOf(
-      cartItems.find((item) => item.id === id),
-    );
-
-    if (foundItemIndex >= 0) {
-      cartItems[foundItemIndex].quantity++;
+        const foundItem = cartItems.find((item) => item.id === id)
+    
+    if (foundItem) {
+      foundItem.quantity++;
     } else {
+            const item = allProducts.find((e) => e.id === id);
       const cartItem = {
         id: item.id,
         price: item.price,
