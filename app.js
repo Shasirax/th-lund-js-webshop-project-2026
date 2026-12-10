@@ -55,7 +55,7 @@ const renderItems = (list) => {
         
         koden ovan hade loggat "True :)"
 
-        ternary operators returnar värdet untan ett return statement;
+        ternary operators returnar värdet utan ett return statement;
 
         let message = inStock ? "True :)" : "False :("
         
@@ -68,7 +68,10 @@ const renderItems = (list) => {
                     <h3 class="small-card-title">${product.title}</h3>
                     <p class="small-card-price">${product.price}$</p>
                     <P class="small-card-stock">In stock: ${inStock ? "✅" : "❌"}</p>
-                    <button class="small-card-button card-button" value=${product.id}>View details</button>
+                    <div class="small-card-button-container">
+                        <button class="small-card-button card-button" value=${product.id}>View details</button>
+                        <button class="small-cart-button card-button" onclick="addToCart(${product.id})">Add To Cart</button>
+                    </div>
                 </div>
             </div>
 
@@ -84,7 +87,7 @@ const renderItems = (list) => {
                         <p class="large-card-stock">Stock: ${product.stock}</p>
                         <p class="large-card-rating">Rating: ${product.rating}</p>
                         <p class="large-card-sku">SKU: ${product.sku}</p>
-                        <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id}>Add To Cart</button>
+                        <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id} onclick="addToCart(${product.id})">Add To Cart</button>
                     </div>
                 </div>
             </div>`
