@@ -1,7 +1,8 @@
-const cardContainer = document.querySelector("#card-container")
+const cardContainer = document.querySelector("#card-container");
 const filterCategory = document.getElementById("filter-category");
 const inStock = document.getElementById("in-stock");
-const sortSelect = document.getElementById("sort-items")
+const sortSelect = document.getElementById("sort-items");
+const searchInput = document.getElementById("search-input");
 const cartBtnEl = document.getElementById("cart-btn");
 const cartCountEl = document.getElementById("cart-count");
 const cartSidebarEl = document.getElementById("cart-sidebar");
@@ -15,20 +16,19 @@ const orderPopup = document.querySelector(".order-popup")
 let allProducts = [];
 
 const getData = async (url) => {
-    try {
-        const response = await fetch(url);
+  try {
+    const response = await fetch(url);
 
-        if (!response.ok) {
-            throw new Error(`${response.status}: ${response.statusText}`);
-        }
-
-        const data = await response.json();
-        return data.products;
-
-    } catch (e) {
-        console.error(e);
+    if (!response.ok) {
+      throw new Error(`${response.status}: ${response.statusText}`);
     }
-}
+
+    const data = await response.json();
+    return data.products;
+  } catch (e) {
+    console.error(e);
+  }
+};
 
 const pairButtons = buttonList => {
     buttonList.forEach(button => {
@@ -106,60 +106,68 @@ const renderItems = (list) => {
 }
 
 const updateProducts = () => {
-    let result = [...allProducts];
+  let result = [...allProducts];
 
-    //Filtrering
-    result = result.filter((item) => {
-        const filtered =
-            filterCategory.value === item.category || filterCategory.value === "all";
-        const stocked = !inStock.checked || item.stock;
+  //Filter
+  result = result.filter((item) => {
+    const filtered =
+      filterCategory.value === item.category || filterCategory.value === "all";
+    const stocked = !inStock.checked || item.stock;
 
-        return filtered && stocked;
-    });
+    return filtered && stocked;
+  });
 
-    //Sortering
-    switch (sortSelect.value) {
-        case "title-up":
-            result.sort((a, b) => a.title.localeCompare(b.title, "sv"))
-            break;
-        case "title-down":
-            result.sort((a, b) => b.title.localeCompare(a.title, "sv"))
-            break;
-        case "price-up":
-            result.sort((a, b) => a.price - b.price)
-            break;
-        case "price-down":
-            result.sort((a, b) => b.price - a.price)
-            break;
-        case "rating-up":
-            result.sort((a, b) => a.rating - b.rating)
-            break;
-        case "rating-down":
-            result.sort((a, b) => b.rating - a.rating)
-            break;
-        default:
-            break;
-    }
+  //Sort
+  switch (sortSelect.value) {
+    case "title-up":
+      result.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+      break;
+    case "title-down":
+      result.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+      break;
+    case "price-up":
+      result.sort((a, b) => a.price - b.price);
+      break;
+    case "price-down":
+      result.sort((a, b) => b.price - a.price);
+      break;
+    case "rating-up":
+      result.sort((a, b) => a.rating - b.rating);
+      break;
+    case "rating-down":
+      result.sort((a, b) => b.rating - a.rating);
+      break;
+    default:
+      break;
+  }
 
-    renderItems(result);
+  //Search
+  const searchFilter = searchInput.value.toLowerCase().trim();
+
+  result = result.filter((item) => {
+    const matches = item.title.toLowerCase().includes(searchFilter);
+    return matches;
+  });
+
+  renderItems(result);
 };
 
 const cartItems = [];
 
 const renderCart = () => {
-    cartItemsEl.innerHTML = "";
-    cartCountEl.innerHTML = "";
-    cartSummaryEl.innerHTML = "";
-    let cartQuantity = 0;
-    let cartTotal = 0;
-    try {
-        cartItems.forEach((item) => {
-            item.totalPrice = item.price * item.quantity;
-            cartTotal += Number(item.totalPrice);
-            cartQuantity += item.quantity;
-            const card = document.createElement("div");
-            card.classList.add("cartItem");
-            card.innerHTML = `
+  cartItemsEl.innerHTML = "";
+  cartCountEl.innerHTML = "";
+  cartSummaryEl.innerHTML = "";
+  let cartQuantity = 0;
+  let cartTotal = 0;
+  try {
+    cartItems.forEach((item) => {
+      item.totalPrice = item.price * item.quantity;
+      cartTotal += Number(item.totalPrice);
+      cartQuantity += item.quantity;
+      const card = document.createElement("div");
+      card.classList.add("cartItem");
+      card.innerHTML = `
 				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}"></img>
         <div class="cart-title">
         	<p class="item-title">${item.title}</p> //Upper row
@@ -174,39 +182,40 @@ const renderCart = () => {
         	<button class="item-plus-button" data-id="${item.id}" type="button">+</button>
 	        <button class="item-trash-button" data-id="${item.id}" type="button">🗑️</button>
 				</div>`;
-            cartItemsEl.appendChild(card);
-        })
-        cartSummaryEl.textContent = cartTotal.toFixed(2);
-        cartCountEl.textContent = cartQuantity;
-    } catch (e) {
-        console.error(e);
-    }
-}
+      cartItemsEl.appendChild(card);
+    });
+    cartSummaryEl.textContent = cartTotal.toFixed(2);
+    cartCountEl.textContent = cartQuantity;
+  } catch (e) {
+    console.error(e);
+  }
+};
 
 const addToCart = (id) => {
-    try {
-        const item = allProducts.find(e => e.id === id);
-        const foundItemIndex = cartItems.indexOf(cartItems.find(item => item.id === id));
+  try {
+    const item = allProducts.find((e) => e.id === id);
+    const foundItemIndex = cartItems.indexOf(
+      cartItems.find((item) => item.id === id),
+    );
 
-        if (foundItemIndex >= 0) {
-            cartItems[foundItemIndex].quantity++;
-        } else {
-            const cartItem = {
-                id: item.id,
-                price: item.price,
-                name: item.title,
-                quantity: 1,
-                thumbnail: item.thumbnail,
-                stock: item.stock
-            }
-            cartItems.push(cartItem);
-        }
-
-    } catch (e) {
-        console.error(e);
+    if (foundItemIndex >= 0) {
+      cartItems[foundItemIndex].quantity++;
+    } else {
+      const cartItem = {
+        id: item.id,
+        price: item.price,
+        name: item.title,
+        quantity: 1,
+        thumbnail: item.thumbnail,
+        stock: item.stock,
+      };
+      cartItems.push(cartItem);
     }
-    renderCart();
-}
+  } catch (e) {
+    console.error(e);
+  }
+  renderCart();
+};
 
 const orderAlert = () => {
     orderPopup.classList.add("is-visible")
@@ -218,31 +227,31 @@ const orderAlert = () => {
 //Create order confirmation pop-up or whatever with item handling.
 
 window.addEventListener("load", async () => {
-    try {
-        allProducts = await getData("https://dummyjson.com/products");
-        renderItems(allProducts);
-    } catch (e) {
-        console.error(e);
-    }
+  try {
+    allProducts = await getData("https://dummyjson.com/products");
+    renderItems(allProducts);
+  } catch (e) {
+    console.error(e);
+  }
 });
 
 filterCategory.addEventListener("change", updateProducts);
 inStock.addEventListener("change", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
-
+searchInput.addEventListener("input", updateProducts);
 
 // Öppna varukorgen med eventlistener på cartToggle, lägg till klassen "active" på cartSection och cartOverlay
 cartBtnEl.addEventListener("click", () => {
-    cartSidebarEl.classList.toggle("modal-hidden")
-    cartOverlay.classList.toggle("modal-hidden")
-})
+  cartSidebarEl.classList.toggle("modal-hidden");
+  cartOverlay.classList.toggle("modal-hidden");
+});
 // Stäng varukorgen med eventlistener på closeCart, ta bort klassen "active" på cartSection och cartOverlay
 closeCart.addEventListener("click", () => {
-    cartSidebarEl.classList.toggle("modal-hidden")
-    cartOverlay.classList.toggle("modal-hidden")
-})
+  cartSidebarEl.classList.toggle("modal-hidden");
+  cartOverlay.classList.toggle("modal-hidden");
+});
 // Stäng genom att klicka utanför  med eventlistener på cartOverlay, ta bort klassen "active" på cartSection och cartOverlay
 cartOverlay.addEventListener("click", () => {
-    cartSidebarEl.classList.toggle("modal-hidden")
-    cartOverlay.classList.toggle("modal-hidden")
-})
+  cartSidebarEl.classList.toggle("modal-hidden");
+  cartOverlay.classList.toggle("modal-hidden");
+});
