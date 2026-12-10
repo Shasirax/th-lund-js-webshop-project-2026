@@ -11,7 +11,7 @@ const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
 const closeCart = document.getElementById("close-cart");
 const cartOverlay = document.getElementById("cart-overlay");
-const orderPopup = document.querySelector(".order-popup")
+const orderPopup = document.querySelector(".order-popup");
 
 let allProducts = [];
 
@@ -30,24 +30,26 @@ const getData = async (url) => {
   }
 };
 
-const pairButtons = buttonList => {
-    buttonList.forEach(button => {
-        button.addEventListener("click", (event) => {
-            let id = event.target.value
-            let modal = Array.from(document.querySelectorAll(".modal-overlay")).find(modal => modal.accessKey === id)
-            modal.classList.toggle("modal-hidden")
-        })
-    })
-}
+const pairButtons = (buttonList) => {
+  buttonList.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      let id = event.target.value;
+      let modal = Array.from(document.querySelectorAll(".modal-overlay")).find(
+        (modal) => modal.accessKey === id,
+      );
+      modal.classList.toggle("modal-hidden");
+    });
+  });
+};
 
 const renderItems = (list) => {
-    try {
-        cardContainer.replaceChildren()
-        list.forEach(product => {
-            let card = document.createElement("div")
-            let inStock = product.stock > 0
-    
-            /*
+  try {
+    cardContainer.replaceChildren();
+    list.forEach((product) => {
+      let card = document.createElement("div");
+      let inStock = product.stock > 0;
+
+      /*
             ternary operator:
             condition ? ifTrue : ifFalse
             exempel:
@@ -63,7 +65,7 @@ const renderItems = (list) => {
             
             "console.log(message)" hade loggat "True :)"
             */
-            card.innerHTML = `
+      card.innerHTML = `
                 <div class="small-card">
                     <img class="small-card-image" src="${product.thumbnail}" alt="Product image">
                     <div class="small-card-content">
@@ -92,18 +94,18 @@ const renderItems = (list) => {
                             <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id} onclick="addToCart(${product.id})">Add To Cart</button>
                         </div>
                     </div>
-                </div>`
-            cardContainer.appendChild(card)
-        });
-    
-        const buttonsSmall = document.querySelectorAll(".small-card-button")
-        const buttonsModal = document.querySelectorAll(".modal-close")
-        pairButtons(buttonsSmall)
-        pairButtons(buttonsModal)
-    } catch (error) {
-        console.error(error)
-    }
-}
+                </div>`;
+      cardContainer.appendChild(card);
+    });
+
+    const buttonsSmall = document.querySelectorAll(".small-card-button");
+    const buttonsModal = document.querySelectorAll(".modal-close");
+    pairButtons(buttonsSmall);
+    pairButtons(buttonsModal);
+  } catch (error) {
+    console.error(error);
+  }
+};
 
 const updateProducts = () => {
   let result = [...allProducts];
@@ -193,12 +195,12 @@ const renderCart = () => {
 
 const addToCart = (id) => {
   try {
-        const foundItem = cartItems.find((item) => item.id === id)
-    
+    const foundItem = cartItems.find((item) => item.id === id);
+
     if (foundItem) {
       foundItem.quantity++;
     } else {
-            const item = allProducts.find((e) => e.id === id);
+      const item = allProducts.find((e) => e.id === id);
       const cartItem = {
         id: item.id,
         price: item.price,
@@ -216,9 +218,11 @@ const addToCart = (id) => {
 };
 
 const orderAlert = () => {
-    orderPopup.classList.add("is-visible")
-    setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
-}
+  orderPopup.classList.add("is-visible");
+  setTimeout(() => {
+    orderPopup.classList.remove("is-visible");
+  }, 4000);
+};
 
 //Button handling for item + and -, and trash button.
 //Update item quantity, total and summary
@@ -254,33 +258,30 @@ cartOverlay.addEventListener("click", () => {
   cartOverlay.classList.toggle("modal-hidden");
 });
 
-
 cartItemsEl.addEventListener("click", (event) => {
-  const itemId = Number(event.target.dataset.id)
-  
-if(
-  !event.target.classList.contains("item-plus-button") && 
-  !event.target.classList.contains("item-minus-button") && 
-  !event.target.classList.contains("item-trash-button") ){
-return 
+  const itemId = Number(event.target.dataset.id);
+
+  if (
+    !event.target.classList.contains("item-plus-button") &&
+    !event.target.classList.contains("item-minus-button") &&
+    !event.target.classList.contains("item-trash-button")
+  ) {
+    return;
   }
 
-   const item = cartItems.find((item) => item.id === itemId)
+  const item = cartItems.find((item) => item.id === itemId);
 
   if (event.target.classList.contains("item-minus-button")) {
+    item.quantity--;
 
-item.quantity --
-
-    if(item.quantity <= 0){
-      cartItems.splice(cartItems.indexOf(item), 1)
+    if (item.quantity <= 0) {
+      cartItems.splice(cartItems.indexOf(item), 1);
     }
-  
-   
-  } else if(event.target.classList.contains("item-plus-button")) {
-    item.quantity++
-  } else if(event.target.classList.contains("item-trash-button")) {
-    cartItems.splice(cartItems.indexOf(item), 1)
+  } else if (event.target.classList.contains("item-plus-button")) {
+    item.quantity++;
+  } else if (event.target.classList.contains("item-trash-button")) {
+    cartItems.splice(cartItems.indexOf(item), 1);
   }
 
-  renderCart()
+  renderCart();
 });
