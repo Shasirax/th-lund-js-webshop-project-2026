@@ -10,6 +10,7 @@ const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
 const closeCart = document.getElementById("close-cart");
 const cartOverlay = document.getElementById("cart-overlay");
+const orderPopup = document.querySelector(".order-popup")
 
 let allProducts = [];
 
@@ -29,8 +30,6 @@ const getData = async (url) => {
     }
 }
 
-
-
 const pairButtons = buttonList => {
     buttonList.forEach(button => {
         button.addEventListener("click", (event) => {
@@ -42,66 +41,69 @@ const pairButtons = buttonList => {
 }
 
 const renderItems = (list) => {
-    cardContainer.replaceChildren()
-    list.forEach(product => {
-        let card = document.createElement("div")
-        let inStock = product.stock > 0
-
-        /*
-        ternary operator:
-        condition ? ifTrue : ifFalse
-        exempel:
-
-        inStock = true
-        inStock ? console.log("True :)") : console.log("False :(")
-        
-        koden ovan hade loggat "True :)"
-
-        ternary operators returnar värdet utan ett return statement;
-
-        let message = inStock ? "True :)" : "False :("
-        
-        "console.log(message)" hade loggat "True :)"
-        */
-        card.innerHTML = `
-            <div class="small-card">
-                <img class="small-card-image" src="${product.thumbnail}" alt="Product image">
-                <div class="small-card-content">
-                    <h3 class="small-card-title">${product.title}</h3>
-                    <p class="small-card-price">${product.price}$</p>
-                    <P class="small-card-stock">In stock: ${inStock ? "✅" : "❌"}</p>
-                    <div class="small-card-button-container">
-                        <button class="small-card-button card-button" value=${product.id}>View details</button>
-                        <button class="small-cart-button card-button" onclick="addToCart(${product.id})">Add To Cart</button>
+    try {
+        cardContainer.replaceChildren()
+        list.forEach(product => {
+            let card = document.createElement("div")
+            let inStock = product.stock > 0
+    
+            /*
+            ternary operator:
+            condition ? ifTrue : ifFalse
+            exempel:
+    
+            inStock = true
+            inStock ? console.log("True :)") : console.log("False :(")
+            
+            koden ovan hade loggat "True :)"
+    
+            ternary operators returnar värdet utan ett return statement;
+    
+            let message = inStock ? "True :)" : "False :("
+            
+            "console.log(message)" hade loggat "True :)"
+            */
+            card.innerHTML = `
+                <div class="small-card">
+                    <img class="small-card-image" src="${product.thumbnail}" alt="Product image">
+                    <div class="small-card-content">
+                        <h3 class="small-card-title">${product.title}</h3>
+                        <p class="small-card-price">${product.price}$</p>
+                        <P class="small-card-stock">In stock: ${inStock ? "✅" : "❌"}</p>
+                        <div class="small-card-button-container">
+                            <button class="small-card-button card-button" value=${product.id}>View details</button>
+                            <button class="small-cart-button card-button" onclick="addToCart(${product.id})">Add To Cart</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="modal-overlay modal-hidden" accessKey=${product.id}>
-                <div class="large-card">
-                    <button class="modal-close" value=${product.id}>&times;</button>
-                    <img class="large-card-image" src="${product.thumbnail}" alt="Product image">
-                    <div class="large-card-content">
-                        <h2 class="large-card-title">${product.title}</h2>
-                        <p class="large-card-brand">${product.brand !== undefined ? product.brand : "Unbranded"}</p>
-                        <p class="large-card-description">${product.description}</p>
-                        <p class="large-card-price">${product.price}$</p>
-                        <p class="large-card-stock">Stock: ${product.stock}</p>
-                        <p class="large-card-rating">Rating: ${product.rating}</p>
-                        <p class="large-card-sku">SKU: ${product.sku}</p>
-                        <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id} onclick="addToCart(${product.id})">Add To Cart</button>
+    
+                <div class="modal-overlay modal-hidden" accessKey=${product.id}>
+                    <div class="large-card">
+                        <button class="modal-close" value=${product.id}>&times;</button>
+                        <img class="large-card-image" src="${product.thumbnail}" alt="Product image">
+                        <div class="large-card-content">
+                            <h2 class="large-card-title">${product.title}</h2>
+                            <p class="large-card-brand">${product.brand !== undefined ? product.brand : "Unbranded"}</p>
+                            <p class="large-card-description">${product.description}</p>
+                            <p class="large-card-price">${product.price}$</p>
+                            <p class="large-card-stock">Stock: ${product.stock}</p>
+                            <p class="large-card-rating">Rating: ${product.rating}</p>
+                            <p class="large-card-sku">SKU: ${product.sku}</p>
+                            <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id} onclick="addToCart(${product.id})">Add To Cart</button>
+                        </div>
                     </div>
-                </div>
-            </div>`
-        cardContainer.appendChild(card)
-    });
-
-    const buttonsSmall = document.querySelectorAll(".small-card-button")
-    const buttonsModal = document.querySelectorAll(".modal-close")
-    pairButtons(buttonsSmall)
-    pairButtons(buttonsModal)
+                </div>`
+            cardContainer.appendChild(card)
+        });
+    
+        const buttonsSmall = document.querySelectorAll(".small-card-button")
+        const buttonsModal = document.querySelectorAll(".modal-close")
+        pairButtons(buttonsSmall)
+        pairButtons(buttonsModal)
+    } catch (error) {
+        console.error(error)
+    }
 }
-
 
 const updateProducts = () => {
     let result = [...allProducts];
@@ -204,6 +206,11 @@ const addToCart = (id) => {
         console.error(e);
     }
     renderCart();
+}
+
+const orderAlert = () => {
+    orderPopup.classList.add("is-visible")
+    setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
 }
 
 //Button handling for item + and -, and trash button.

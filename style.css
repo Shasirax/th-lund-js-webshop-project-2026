@@ -189,6 +189,31 @@ body {
     background: #BBB;
 }
 
+.order-popup{
+    top: -4rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: 1rem;
+    position: absolute;
+
+    background: rgba(84, 184, 77, 0.7);
+    border: rgb(84, 184, 77) solid 5px;
+    min-width: 25%;
+    max-width: 300px;
+    border-radius: 2rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+
+    visibility: hidden;
+    transition: top 0.3s ease, visibility 0s linear 0.3s;
+}
+.order-popup.is-visible {
+    top: 4rem;
+    visibility: visible;
+    transition: top 0.3s ease, visibility 0s linear 0s;
+}
+
 @media (min-width: 600px) {
     #card-parent {
         display: flex;
