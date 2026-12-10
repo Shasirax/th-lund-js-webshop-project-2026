@@ -195,7 +195,7 @@ body {
     transform: translate(-50%, -50%);
     text-align: center;
     padding: 1rem;
-    position: absolute;
+    position: fixed;
 
     background: rgba(84, 184, 77, 0.7);
     border: rgb(84, 184, 77) solid 5px;
