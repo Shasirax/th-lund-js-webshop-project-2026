@@ -9,6 +9,8 @@ const cartItemsEl = document.getElementById("cart-items");
 const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
 
+let allProducts = [];
+
 const getData = async (url) => {
 	try {
 		const response = await fetch(url);
@@ -25,80 +27,7 @@ const getData = async (url) => {
 	}
 }
 
-const products = [
-    {
-        id: 1,
-        title: "Wireless Headphones",
-        brand: "SoundPro",
-        description: "Premium wireless headphones with active noise cancellation,  Bluetooth 5.3, a comfortable over-ear design and up to 30 hours of battery life.",
-        price: 89.99,
-        stock: 15,
-        review: 4.5,
-        sku: "SP-HEAD-001",
-        thumbnail: "https://placehold.co/600x400?text=Headphones",
-        tags: ["Electronics", "Audio", "Popular"]
-    },
-    {
-        id: 2,
-        title: "Mechanical Keyboard",
-        brand: "KeyMaster",
-        description: "Mechanical keyboard featuring tactile switches, customizable RGB lighting, a durable aluminum frame and detachable USB-C cable.",
-        price: 119.99,
-        stock: 8,
-        review: 4.8,
-        sku: "KM-KEY-002",
-        thumbnail: "https://placehold.co/600x400?text=Keyboard",
-        tags: ["Electronics", "Accessories", "Gaming"]
-    },
-    {
-        id: 3,
-        title: "Gaming Mouse",
-        brand: "ClickTech",
-        description: "High precision gaming mouse with adjustable DPI, programmable buttons, ergonomic design and customizable RGB lighting.",
-        price: 49.99,
-        stock: 0,
-        review: 4.2,
-        sku: "CT-MOU-003",
-        thumbnail: "https://placehold.co/600x400?text=Gaming+Mouse",
-        tags: ["Electronics", "Gaming"]
-    },
-    {
-        id: 4,
-        title: "USB-C Hub",
-        brand: "ConnectPlus",
-        description: "Multiport USB-C hub with HDMI output, three USB ports, SD card reader and 100W power delivery passthrough.",
-        price: 34.99,
-        stock: 32,
-        review: 4.6,
-        sku: "CP-HUB-004",
-        thumbnail: "https://placehold.co/600x400?text=USB-C+Hub",
-        tags: ["Electronics", "Accessories", "Office"]
-    },
-    {
-        id: 5,
-        title: "Smart Watch",
-        brand: "TimeTech",
-        description: "Modern smartwatch with fitness tracking, heart rate monitoring, sleep tracking, GPS and water resistance.",
-        price: 159.99,
-        stock: 3,
-        review: 4.7,
-        sku: "TT-WAT-005",
-        thumbnail: "https://placehold.co/600x400?text=Smart+Watch",
-        tags: ["Electronics", "Wearables", "Trending"]
-    },
-    {
-        id: 6,
-        title: "Portable Bluetooth Speaker",
-        brand: "BassBox",
-        description: "Compact portable Bluetooth speaker with powerful bass, 360-degree sound, waterproof construction and up to 12 hours of playback.",
-        price: 59.99,
-        stock: 0,
-        review: 4.3,
-        sku: "BB-SPK-006",
-        thumbnail: "https://placehold.co/600x400?text=Speaker",
-        tags: ["Electronics", "Audio", "Portable"]
-    }
-];
+
 
 const pairButtons = buttonList =>{
     buttonList.forEach(button => {
@@ -167,8 +96,6 @@ const renderItems = list => {
     pairButtons(buttonsSmall)
     pairButtons(buttonsModal)
 }
-
-renderItems(products)
 
 
 const updateList = () => {
@@ -251,7 +178,7 @@ const renderCart = () => {
 
 const addToCart = (id) => {
 	try {
-		const item = arrayOfAllThing.find(e => e.id === id);
+		const item = allProducts.find(e => e.id === id);
 		const foundItemIndex = cartItems.indexOf(cartItems.find(item => item.id === id));
 		
 		if (foundItemIndex >= 0) {
@@ -277,6 +204,14 @@ const addToCart = (id) => {
 //Update item quantity, total and summary
 //Create order confirmation pop-up or whatever with item handling.
 
+window.addEventListener("load", async () => {
+	try {
+		allProducts = await getData("https://dummyjson.com/products");
+		renderItems(allProducts);
+	} catch (e) {
+		console.error(e);
+	}
+});
 
 filterCategory.addEventListener("change", updateList);
 inStock.addEventListener("change", updateList);
