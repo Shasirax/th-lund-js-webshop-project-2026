@@ -1,236 +1,695 @@
-* {
-    box-sizing: border-box;
+/* =========================================================
+   Grupp Awesome Yeahs shop
+   Mobile first: grundstilarna gäller mobil, media queries
+   längst ner i varje sektion bygger ut för större skärmar.
+
+   1. Variabler
+   2. Bas och återanvändbara regler
+   3. Header
+   4. Sök, filter och sortering
+   5. Produktgrid och produktkort
+   6. Produktmodal
+   7. Varukorg
+   8. Orderbekräftelse
+   9. Rörelse
+   ========================================================= */
+
+
+/* ---------- 1. Variabler ---------- */
+:root {
+  /* Färger */
+  --color-bg: #ffffff;
+  --color-surface: #f3f3f2;      /* bakom produktbilder */
+  --color-border: #dededc;
+  --color-border-strong: #8a8a87; /* ramar på formulärfält */
+  --color-text: #1c1c1b;
+  --color-muted: #5d5d5a;
+  --color-primary: #1c1c1b;
+  --color-primary-hover: #404040;
+  --color-on-primary: #ffffff;
+  --color-backdrop: rgb(0 0 0 / 45%);
+
+  /* Avstånd */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Form */
+  --radius: 4px;
+  --tap-size: 2.75rem;           /* minsta klickyta, 44 px */
+  --page-padding: var(--space-4);
+  --page-max: 110rem;
+  --speed: 0.25s;
+
+  /* Lager */
+  --z-header: 10;
+  --z-overlay: 20;
+  --z-cart: 30;
+  --z-modal: 40;
+  --z-popup: 50;
+}
+
+
+/* ---------- 2. Bas och återanvändbara regler ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 30px;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-
-#card-container {
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    flex: 1 1 250px;
-    flex-wrap: wrap;
+/* Lås sidan bakom när varukorg eller produktmodal är öppen */
+body:has(#cart-sidebar:not(.modal-hidden)),
+body:has(.modal-overlay:not(.modal-hidden)) {
+  overflow: hidden;
 }
 
-/* Small card */
-.small-card {
-    width: 280px;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
 }
 
-.small-card-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
+p {
+  margin: 0;
 }
 
-.small-card-content {
-    padding: 16px;
+img {
+  display: block;
+  max-width: 100%;
 }
 
-.small-card-title {
-    font-size: 20px;
-    margin: 0 0 10px;
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
 }
 
-.small-card-tags {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
+button {
+  min-height: var(--tap-size);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  cursor: pointer;
 }
 
-.product-tag {
-    background: #e8efff;
-    color: #2856a3;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 12px;
+button:hover {
+  border-color: var(--color-text);
 }
 
-.small-card-price {
-    font-size: 20px;
-    font-weight: bold;
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
 }
 
-.small-card-stock {
-    font-size: 20px;
+/* Primär knapp: köp och beställning */
+.small-cart-button,
+.large-card-order,
+#cart-order-btn {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
 }
 
-.small-card-button,
-.small-cart-button{
-    max-width: 50%;
-}
-
-.small-card-button-container{
-    display: flex;
-    flex-direction: row;
-    gap: 5px
+.small-cart-button:hover,
+.large-card-order:hover,
+#cart-order-btn:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
 }
 
 .card-button {
-    width: 100%;
-    padding: 11px;
-    background: #2457d6;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.card-button:hover {
-    background: #1743ae;
-}
-
-.card-button.disabled {
-    background-color: #888;
-    cursor: default;
-}
-
-.card-button.disabled:hover {
-    background-color: #888;
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.9375rem;
 }
 
 
-/* Modal "grey-out" */
+/* ---------- 3. Header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  /* Logga och varukorg i linje med innehållet på breda skärmar */
+  padding: var(--space-3)
+    max(var(--page-padding), calc((100% - var(--page-max)) / 2 + var(--page-padding)));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+/* Rubriken fungerar som logotyp */
+header h1 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cart-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Antal varor som en bricka i knappens hörn */
+#cart-count {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 var(--space-1);
+  border-radius: 1rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+}
+
+/* Ingen bricka när varukorgen är tom (app.js skriver då "0") */
+body:has(#cart-items:empty) #cart-count {
+  display: none;
+}
+
+
+/* ---------- 4. Sök, filter och sortering ----------
+   .control-item löses upp med display: contents så att alla
+   fält kan placeras i samma grid utan att HTML ändras.
+   Mobil: söket överst på full bredd, filter och sortering
+   bredvid varandra under.                                   */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "search     search"
+    "cat-label  sort-label"
+    "category   sort"
+    "stock      stock"
+    "status     status";
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--page-padding) 0;
+}
+
+.control-item {
+  display: contents;
+}
+
+.controls label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.controls select,
+#search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-size);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  font-size: 1rem; /* 16 px hindrar zoom i iOS */
+}
+
+.controls select {
+  padding: 0 var(--space-2);
+}
+
+label[for="filter-category"] { grid-area: cat-label; }
+#filter-category             { grid-area: category; }
+label[for="sort-items"]      { grid-area: sort-label; }
+#sort-items                  { grid-area: sort; }
+
+/* Förstoringsglaset läggs inuti sökfältet */
+label[for="search-input"] {
+  grid-area: search;
+  z-index: 1;
+  align-self: center;
+  justify-self: start;
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-3);
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+#search-input {
+  grid-area: search;
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-3) 0 2.5rem;
+}
+
+/* Kryssrutan "Only show items in stock" */
+.controls label:has(#in-stock) {
+  grid-area: stock;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-size);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#in-stock {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+#products-found,
+#error-message-found {
+  grid-area: status;
+  color: var(--color-muted);
+  font-size: 1.0625rem;
+}
+
+#error-message-found:empty {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .controls {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      ".       cat-label  sort-label"
+      "search  category   sort"
+      "stock   stock      status";
+  }
+
+  label[for="search-input"],
+  #search-input {
+    margin-bottom: 0;
+  }
+
+  #products-found {
+    align-self: center;
+    justify-self: end;
+  }
+}
+
+
+/* ---------- 5. Produktgrid och produktkort ----------
+   1 kort på mobil, 2 på surfplatta, 3–5 på desktop.         */
+#card-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--space-4);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--page-padding) var(--space-6);
+}
+
+@media (min-width: 37.5rem) {
+  #card-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 62rem) {
+  :root { --page-padding: var(--space-6); }
+  #card-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 80rem) {
+  #card-container { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 100rem) {
+  #card-container { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.small-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Samma proportioner på alla bilder, utan att beskära produkten */
+.small-card-image,
+.large-card-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.small-card-image {
+  padding: var(--space-4);
+}
+
+.small-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+}
+
+.small-card-title {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.small-card-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.small-card-stock {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* Knapparna ligger i linje längst ner oavsett titelns längd */
+.small-card-button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.small-card-button-container .card-button {
+  flex: 1 1 8rem;
+}
+
+
+/* ---------- 6. Produktmodal ---------- */
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 1000;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: var(--color-backdrop);
 }
 
-.modal-overlay.active {
-    display: flex;
+.modal-overlay.modal-hidden {
+  display: none;
 }
 
-.modal-hidden {
-    display: none;
-}
-
-
-/* Modal card */
 .large-card {
-    position: relative;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    background: white;
-    width: 100%;
-    max-width: 650px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 12px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  width: min(56rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+/* Stängknappen följer med när innehållet scrollas */
+.modal-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: var(--tap-size);
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 .large-card-image {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
+  max-height: 40vh;
+  padding: var(--space-4);
 }
 
 .large-card-content {
-    padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
 
 .large-card-title {
-    font-size: 26px;
-    margin-top: 0;
+  font-size: 1.5rem;
 }
 
-.large-card-brand {
-    color: #666;
-    font-size: 14px;
+.large-card-brand,
+.large-card-stock,
+.large-card-rating,
+.large-card-sku {
+  color: var(--color-muted);
+  font-size: 0.875rem;
 }
 
 .large-card-description {
-    line-height: 1.6;
-    color: #444;
+  max-width: 60ch;
 }
 
 .large-card-price {
-    font-size: 24px;
-    font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
-.large-card-stock,
-.large-card-reviews,
-.large-card-sku {
-    font-size: 14px;
-    color: #555;
+.large-card-order {
+  align-self: stretch;
+  margin-top: var(--space-2);
 }
 
-.modal-close {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    z-index: 2;
-    border: none;
-    background: white;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    font-size: 24px;
-    cursor: pointer;
+/* Slut i lager (klassen sätts av app.js) */
+.large-card-order.disabled {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  cursor: not-allowed;
 }
 
-.modal-close:hover {
-    background: #BBB;
+@media (min-width: 48rem) {
+  .large-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .large-card-image {
+    max-height: none;
+    align-self: start;
+  }
 }
 
-.order-popup{
-    top: -4rem;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    padding: 1rem;
-    position: fixed;
 
-    background: rgba(84, 184, 77, 0.7);
-    border: rgb(84, 184, 77) solid 5px;
-    min-width: 25%;
-    max-width: 300px;
-    border-radius: 2rem;
-    font-size: 1.4rem;
-    font-weight: bold;
-
-    visibility: hidden;
-    transition: top 0.3s ease, visibility 0s linear 0.3s;
+/* ---------- 7. Varukorg ---------- */
+#cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-backdrop);
 }
+
+#cart-overlay.modal-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Panel från höger. Mobil: nästan hela bredden. */
+#cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: var(--z-cart);
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - var(--space-4));
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-bg);
+}
+
+#cart-sidebar.modal-hidden {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+
+@media (min-width: 37.5rem) {
+  #cart-sidebar { width: 30rem; }
+}
+
+/* Rubrik till vänster, stängknapp till höger */
+#cart-heading {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#cart-heading h2 {
+  font-size: 1.25rem;
+}
+
+.close-cart {
+  width: var(--tap-size);
+}
+
+/* Bara listan scrollar, så att summering och knapp ligger kvar */
+#cart-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-4);
+}
+
+/* Rad 1: bild och namn. Rad 2: priser till vänster, antal till höger. */
+.cartItem {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "image title    title"
+    "under under    quantity";
+  align-items: center;
+  gap: var(--space-3) var(--space-2);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item-cart-image {
+  grid-area: image;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.cart-title {
+  grid-area: title;
+  font-weight: 700;
+}
+
+.cart-under {
+  grid-area: under;
+  font-size: 0.875rem;
+}
+
+.item-price {
+  color: var(--color-muted);
+}
+
+.item-total-price {
+  font-weight: 700;
+}
+
+.cart-quantity-control {
+  grid-area: quantity;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.cart-quantity-control button {
+  width: var(--tap-size);
+  padding: 0;
+  font-size: 1.125rem;
+}
+
+.item-quantity {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  height: var(--tap-size);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-quantity-control .item-trash-button {
+  margin-left: var(--space-1);
+  border-color: transparent;
+  filter: grayscale(1);
+}
+
+.cart-quantity-control .item-trash-button:hover {
+  border-color: var(--color-text);
+}
+
+/* Summering och beställningsknapp, alltid längst ner */
+#cart-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-top: 1px solid var(--color-text);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+#cart-order-btn {
+  margin: 0 var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+  min-height: 3.25rem;
+  flex-shrink: 0;
+}
+
+
+/* ---------- 8. Orderbekräftelse ----------
+   Dold tills app.js lägger till .is-visible                 */
+.order-popup {
+  position: fixed;
+  top: var(--space-5);
+  left: 50%;
+  z-index: var(--z-popup);
+  width: min(22rem, calc(100% - 2rem));
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -1rem);
+}
+
 .order-popup.is-visible {
-    top: 4rem;
-    visibility: visible;
-    transition: top 0.3s ease, visibility 0s linear 0s;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
-@media (min-width: 600px) {
-    #card-parent {
-        display: flex;
-        flex-direction: column;
-    }
 
-    .large-card {
-        flex-direction: row;
-    }
+/* ---------- 9. Rörelse ----------
+   Endast som svar på något användaren gör                   */
+#cart-sidebar,
+#cart-overlay,
+.order-popup {
+  transition:
+    transform var(--speed) ease,
+    opacity var(--speed) ease,
+    visibility var(--speed);
+}
 
-    .large-card-image {
-        width: 45%;
-        height: auto;
-        min-height: 300px;
-    }
-
-    .large-card-content {
-        flex: 1;
-    }
+@media (prefers-reduced-motion: reduce) {
+  #cart-sidebar,
+  #cart-overlay,
+  .order-popup {
+    transition: none;
+  }
 }
