@@ -9,11 +9,16 @@
 <body>
 
 <header>
+  <h1>Grupp Awesome Yeahs shop</h1>
     <button class="btn cart-btn" id="cart-btn">
-        Vaukog
+        🛒
         <sup id="cart-count">0</sup>
     </button>
-    <aside id="cart-sidebar">
+
+
+</header>
+
+    <aside class="modal-hidden" id="cart-sidebar">
         <div id="cart-heading">
             <h2>Din varukorg</h2>
         </div>
@@ -22,17 +27,19 @@
         <button id="cart-order-btn">Beställ</button>
     </aside>
     <div id="order-confirmation"></div>
-</header>
+
+      <div class="cart-overlay" id="cartOverlay"></div>
+  
 <div class="controls">
       <!-- FILTER -->
       <div class="control-item">
         <label for="filter-category">Kategori</label>
         <select id="filter-category">
-          <option value="All">Alla</option>
-          <option value="Beauty">Skönhetsprodukter</option>
-          <option value="Fragrance">Parfymer</option>
-          <option value="Furniture">Möbler</option>
-          <option value="Groceries">Matvaror</option>
+          <option value="all">Alla</option>
+          <option value="beauty">Skönhetsprodukter</option>
+          <option value="fragrances">Parfymer</option>
+          <option value="furniture">Möbler</option>
+          <option value="groceries">Matvaror</option>
         </select>
 
         <label>
