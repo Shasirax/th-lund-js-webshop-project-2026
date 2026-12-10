@@ -153,7 +153,7 @@ const renderCart = () => {
     try {
         cartItems.forEach((item) => {
             item.totalPrice = item.price * item.quantity;
-            cartTotal += item.totalPrice.toFixed(2);
+            cartTotal += Number(item.totalPrice);
             cartQuantity += item.quantity;
             const card = document.createElement("div");
             card.classList.add("cartItem");
@@ -174,7 +174,7 @@ const renderCart = () => {
 				</div>`;
             cartItemsEl.appendChild(card);
         })
-        cartSummaryEl.textContent = cartTotal;
+        cartSummaryEl.textContent = cartTotal.toFixed(2);
         cartCountEl.textContent = cartQuantity;
     } catch (e) {
         console.error(e);
@@ -203,6 +203,7 @@ const addToCart = (id) => {
     } catch (e) {
         console.error(e);
     }
+    renderCart();
 }
 
 //Button handling for item + and -, and trash button.
@@ -225,16 +226,16 @@ sortSelect.addEventListener("change", updateProducts);
 
 // Öppna varukorgen med eventlistener på cartToggle, lägg till klassen "active" på cartSection och cartOverlay
 cartBtnEl.addEventListener("click", () => {
-    cartSection.classList.add("active")
-    cartOverlay.classList.add("active")
+    cartSidebarEl.classList.toggle("modal-hidden")
+    cartOverlay.classList.toggle("modal-hidden")
 })
 // Stäng varukorgen med eventlistener på closeCart, ta bort klassen "active" på cartSection och cartOverlay
 closeCart.addEventListener("click", () => {
-    cartSection.classList.remove("active")
-    cartOverlay.classList.remove("active")
+    cartSidebarEl.classList.toggle("modal-hidden")
+    cartOverlay.classList.toggle("modal-hidden")
 })
 // Stäng genom att klicka utanför  med eventlistener på cartOverlay, ta bort klassen "active" på cartSection och cartOverlay
 cartOverlay.addEventListener("click", () => {
-    cartSection.classList.remove("active")
-    cartOverlay.classList.remove("active")
+    cartSidebarEl.classList.toggle("modal-hidden")
+    cartOverlay.classList.toggle("modal-hidden")
 })
