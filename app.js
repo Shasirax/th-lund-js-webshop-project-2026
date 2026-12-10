@@ -20,7 +20,7 @@ const getData = async (url) => {
 		}
 		
 		const data = await response.json();
-		return data;
+		return data.products;
 		
 	} catch (e) {
 		console.error(e);
@@ -39,7 +39,7 @@ const pairButtons = buttonList =>{
     })
 }
 
-const renderItems = list => {
+const renderItems = (list) => {
     cardContainer.replaceChildren()
     list.forEach(product => {
         let card = document.createElement("div")
@@ -98,8 +98,8 @@ const renderItems = list => {
 }
 
 
-const updateList = () => {
-	let result = [...items];
+const updateProducts = () => {
+	let result = [...allProducts];
 	
 	//Filtrering
 	result = result.filter((item) => {
@@ -134,7 +134,7 @@ const updateList = () => {
 			break;
 	}
 	
-	render(result);
+	renderItems(result);
 };
 
 const cartItems = [];
@@ -213,8 +213,6 @@ window.addEventListener("load", async () => {
 	}
 });
 
-filterCategory.addEventListener("change", updateList);
-inStock.addEventListener("change", updateList);
-sortSelect.addEventListener("change", updateList);
-
-updateList();
+filterCategory.addEventListener("change", updateProducts);
+inStock.addEventListener("change", updateProducts);
+sortSelect.addEventListener("change", updateProducts);
