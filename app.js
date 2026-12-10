@@ -245,7 +245,7 @@ const syncLocalstorage = (mode) =>{
     switch(mode){
         case "get":
             let loadedCartData = localStorage.getItem("cart")
-            cartItems = JSON.parse(loadedCartData)
+            cartItems = loadedCartData === null ? [] : JSON.parse(loadedCartData) 
             break
         case "set":
             localStorage.setItem("cart", JSON.stringify(cartItems))
