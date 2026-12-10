@@ -174,7 +174,7 @@ const renderCart = () => {
         </div>
         <div class="cart-under">
 	        <p class="item-price">Price: ${item.price}</p> <!-- Under price, to the left -->
-	        <p class="item-total-price">Total price: ${item.totalPrice}</p> <!-- Lower row, to the left -->
+	        <p class="item-total-price">Item total: ${item.totalPrice.toFixed(2)}</p> <!-- Lower row, to the left -->
         </div>
         <div class="cart-quantity-control">
         	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
@@ -184,7 +184,7 @@ const renderCart = () => {
 				</div>`;
       cartItemsEl.appendChild(card);
     });
-    cartSummaryEl.textContent = `Total: ${cartTotal.toFixed(2)}`;
+    cartSummaryEl.textContent = `Cart total: ${cartTotal.toFixed(2)}`;
     cartCountEl.textContent = cartQuantity;
   } catch (e) {
     console.error(e);
@@ -193,14 +193,12 @@ const renderCart = () => {
 
 const addToCart = (id) => {
   try {
-    const item = allProducts.find((e) => e.id === id);
-    const foundItemIndex = cartItems.indexOf(
-      cartItems.find((item) => item.id === id),
-    );
-
-    if (foundItemIndex >= 0) {
-      cartItems[foundItemIndex].quantity++;
+        const foundItem = cartItems.find((item) => item.id === id)
+    
+    if (foundItem) {
+      foundItem.quantity++;
     } else {
+            const item = allProducts.find((e) => e.id === id);
       const cartItem = {
         id: item.id,
         price: item.price,
