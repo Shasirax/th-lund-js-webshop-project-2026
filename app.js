@@ -255,3 +255,34 @@ cartOverlay.addEventListener("click", () => {
   cartSidebarEl.classList.toggle("modal-hidden");
   cartOverlay.classList.toggle("modal-hidden");
 });
+
+
+cartItemsEl.addEventListener("click", (event) => {
+  const itemId = Number(event.target.dataset.id)
+  
+if(
+  !event.target.classList.contains("item-plus-button") && 
+  !event.target.classList.contains("item-minus-button") && 
+  !event.target.classList.contains("item-trash-button") ){
+return 
+  }
+
+   const item = cartItems.find((item) => item.id === itemId)
+
+  if (event.target.classList.contains("item-minus-button")) {
+
+item.quantity --
+
+    if(item.quantity <= 0){
+      cartItems.splice(cartItems.indexOf(item), 1)
+    }
+  
+   
+  } else if(event.target.classList.contains("item-plus-button")) {
+    item.quantity++
+  } else if(event.target.classList.contains("item-trash-button")) {
+    cartItems.splice(cartItems.indexOf(item), 1)
+  }
+
+  renderCart()
+});
