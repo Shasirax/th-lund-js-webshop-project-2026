@@ -193,11 +193,20 @@ const renderCart = () => {
   }
 };
 
+const showStockError = (title) => {
+  alert(`"${title}" is out of stock.`);
+};
+
 const addToCart = (id) => {
   try {
     const foundItem = cartItems.find((item) => item.id === id);
 
     if (foundItem) {
+      if (foundItem.quantity >= foundItem.stock) {
+        showStockError(foundItem.title);
+        return;
+      }
+
       foundItem.quantity++;
     } else {
       const item = allProducts.find((e) => e.id === id);
@@ -278,6 +287,11 @@ cartItemsEl.addEventListener("click", (event) => {
       cartItems.splice(cartItems.indexOf(item), 1);
     }
   } else if (event.target.classList.contains("item-plus-button")) {
+    if (item.quantity >= item.stock) {
+      showStockError(item.title);
+      return;
+    }
+
     item.quantity++;
   } else if (event.target.classList.contains("item-trash-button")) {
     cartItems.splice(cartItems.indexOf(item), 1);
