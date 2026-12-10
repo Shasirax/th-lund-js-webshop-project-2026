@@ -12,6 +12,8 @@ const cartOrderBtn = document.getElementById("cart-order-btn");
 const closeCart = document.getElementById("close-cart");
 const cartOverlay = document.getElementById("cart-overlay");
 const orderPopup = document.querySelector(".order-popup")
+const productsFoundEl = document.getElementById("products-found");
+const errorMessageFoundEl = document.getElementById("error-message-found");
 
 let allProducts = [];
 
@@ -148,7 +150,14 @@ const updateProducts = () => {
     const matches = item.title.toLowerCase().includes(searchFilter);
     return matches;
   });
-
+  
+  if (result.length > 0) {
+    productsFoundEl.textContent = `Products found: ${result.length}`;
+  } else {
+    productsFoundEl.textContent = `No products found`;
+  }
+  
+  
   renderItems(result);
 };
 
@@ -221,10 +230,6 @@ const orderAlert = () => {
     orderPopup.classList.add("is-visible")
     setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
 }
-
-//Button handling for item + and -, and trash button.
-//Update item quantity, total and summary
-//Create order confirmation pop-up or whatever with item handling.
 
 window.addEventListener("load", async () => {
   try {
