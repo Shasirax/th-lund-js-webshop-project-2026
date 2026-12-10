@@ -64,6 +64,17 @@ body {
     font-size: 20px;
 }
 
+.small-card-button,
+.small-cart-button{
+    max-width: 50%;
+}
+
+.small-card-button-container{
+    display: flex;
+    flex-direction: row;
+    gap: 5px
+}
+
 .card-button {
     width: 100%;
     padding: 11px;

@@ -12,24 +12,24 @@ const cartOrderBtn = document.getElementById("cart-order-btn");
 let allProducts = [];
 
 const getData = async (url) => {
-	try {
-		const response = await fetch(url);
-		
-		if (!response.ok) {
-			throw new Error(`${response.status}: ${response.statusText}`);
-		}
-		
-		const data = await response.json();
-		return data.products;
-		
-	} catch (e) {
-		console.error(e);
-	}
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(`${response.status}: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        return data.products;
+
+    } catch (e) {
+        console.error(e);
+    }
 }
 
 
 
-const pairButtons = buttonList =>{
+const pairButtons = buttonList => {
     buttonList.forEach(button => {
         button.addEventListener("click", (event) => {
             let id = event.target.value
@@ -44,7 +44,7 @@ const renderItems = (list) => {
     list.forEach(product => {
         let card = document.createElement("div")
         let inStock = product.stock > 0
-        
+
         /*
         ternary operator:
         condition ? ifTrue : ifFalse
@@ -55,7 +55,7 @@ const renderItems = (list) => {
         
         koden ovan hade loggat "True :)"
 
-        ternary operators returnar värdet untan ett return statement;
+        ternary operators returnar värdet utan ett return statement;
 
         let message = inStock ? "True :)" : "False :("
         
@@ -68,7 +68,10 @@ const renderItems = (list) => {
                     <h3 class="small-card-title">${product.title}</h3>
                     <p class="small-card-price">${product.price}$</p>
                     <P class="small-card-stock">In stock: ${inStock ? "✅" : "❌"}</p>
-                    <button class="small-card-button card-button" value=${product.id}>View details</button>
+                    <div class="small-card-button-container">
+                        <button class="small-card-button card-button" value=${product.id}>View details</button>
+                        <button class="small-cart-button card-button" onclick="addToCart(${product.id})">Add To Cart</button>
+                    </div>
                 </div>
             </div>
 
@@ -78,13 +81,13 @@ const renderItems = (list) => {
                     <img class="large-card-image" src="${product.thumbnail}" alt="Product image">
                     <div class="large-card-content">
                         <h2 class="large-card-title">${product.title}</h2>
-                        <p class="large-card-brand">${product.brand}</p>
+                        <p class="large-card-brand">${product.brand !== undefined ? product.brand : "Unbranded"}</p>
                         <p class="large-card-description">${product.description}</p>
                         <p class="large-card-price">${product.price}$</p>
                         <p class="large-card-stock">Stock: ${product.stock}</p>
                         <p class="large-card-rating">Rating: ${product.rating}</p>
                         <p class="large-card-sku">SKU: ${product.sku}</p>
-                        <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id}>Add To Cart</button>
+                        <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id} onclick="addToCart(${product.id})">Add To Cart</button>
                     </div>
                 </div>
             </div>`
@@ -99,60 +102,60 @@ const renderItems = (list) => {
 
 
 const updateProducts = () => {
-	let result = [...allProducts];
-	
-	//Filtrering
-	result = result.filter((item) => {
-		const filtered =
-			filterCategory.value === item.category || filterCategory.value === "all";
-		const stocked = !inStock.checked || item.stock;
-		
-		return filtered && stocked;
-	});
-	
-	//Sortering
-	switch (sortSelect.value) {
-		case "title-up":
-			result.sort((a, b) => a.title.localeCompare(b.title, "sv"))
-			break;
-		case "title-down":
-			result.sort((a, b) => b.title.localeCompare(a.title, "sv"))
-			break;
-		case "price-up":
-			result.sort((a, b) => a.price - b.price)
-			break;
-		case "price-down":
-			result.sort((a, b) => b.price - a.price)
-			break;
-		case "rating-up":
-			result.sort((a, b) => a.rating - b.rating)
-			break;
-		case "rating-down":
-			result.sort((a, b) => b.rating - a.rating)
-			break;
-		default:
-			break;
-	}
-	
-	renderItems(result);
+    let result = [...allProducts];
+
+    //Filtrering
+    result = result.filter((item) => {
+        const filtered =
+            filterCategory.value === item.category || filterCategory.value === "all";
+        const stocked = !inStock.checked || item.stock;
+
+        return filtered && stocked;
+    });
+
+    //Sortering
+    switch (sortSelect.value) {
+        case "title-up":
+            result.sort((a, b) => a.title.localeCompare(b.title, "sv"))
+            break;
+        case "title-down":
+            result.sort((a, b) => b.title.localeCompare(a.title, "sv"))
+            break;
+        case "price-up":
+            result.sort((a, b) => a.price - b.price)
+            break;
+        case "price-down":
+            result.sort((a, b) => b.price - a.price)
+            break;
+        case "rating-up":
+            result.sort((a, b) => a.rating - b.rating)
+            break;
+        case "rating-down":
+            result.sort((a, b) => b.rating - a.rating)
+            break;
+        default:
+            break;
+    }
+
+    renderItems(result);
 };
 
 const cartItems = [];
 
 const renderCart = () => {
-	cartItemsEl.innerHTML = "";
-	cartCountEl.innerHTML = "";
-	cartSummaryEl.innerHTML = "";
-	let cartQuantity = 0;
-	let cartTotal= 0;
-	try {
-		cartItems.forEach((item) => {
-			item.totalPrice = item.price * item.quantity;
-			cartTotal += item.totalPrice;
-			cartQuantity += item.quantity;
-			const card = document.createElement("div");
-			card.classList.add("cartItem");
-			card.innerHTML = `
+    cartItemsEl.innerHTML = "";
+    cartCountEl.innerHTML = "";
+    cartSummaryEl.innerHTML = "";
+    let cartQuantity = 0;
+    let cartTotal = 0;
+    try {
+        cartItems.forEach((item) => {
+            item.totalPrice = item.price * item.quantity;
+            cartTotal += item.totalPrice.toFixed(2);
+            cartQuantity += item.quantity;
+            const card = document.createElement("div");
+            card.classList.add("cartItem");
+            card.innerHTML = `
 				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}"></img>
         <div class="cart-title">
         	<p class="item-title">${item.title}</p> //Upper row
@@ -163,41 +166,41 @@ const renderCart = () => {
         </div>
         <div class="cart-quantity-control">
         	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
-        	<p class="item-price">${item.price}</p> //Price
+        	<p class="item-quantity">${item.quantity}</p> //Quantity
         	<button class="item-plus-button" data-id="${item.id}" type="button">+</button>
 	        <button class="item-trash-button" data-id="${item.id}" type="button">🗑️</button>
 				</div>`;
-			cartItemsEl.appendChild(card);
-		})
-		cartSummaryEl.textContent = cartTotal;
-		cartCountEl.textContent = cartQuantity;
-	} catch (e){
-		console.error(e);
-	}
+            cartItemsEl.appendChild(card);
+        })
+        cartSummaryEl.textContent = cartTotal;
+        cartCountEl.textContent = cartQuantity;
+    } catch (e) {
+        console.error(e);
+    }
 }
 
 const addToCart = (id) => {
-	try {
-		const item = allProducts.find(e => e.id === id);
-		const foundItemIndex = cartItems.indexOf(cartItems.find(item => item.id === id));
-		
-		if (foundItemIndex >= 0) {
-			cartItems[foundItemIndex].quantity++;
-		} else {
-			const cartItem= {
-				id: item.id,
-				price: item.price,
-				name: item.title,
-				quantity: 1,
-				thumbnail: item.thumbnail,
-				stock: item.stock
-			}
-			cartItems.push(cartItem);
-		}
-		
-	} catch (e) {
-		console.error(e);
-	}
+    try {
+        const item = allProducts.find(e => e.id === id);
+        const foundItemIndex = cartItems.indexOf(cartItems.find(item => item.id === id));
+
+        if (foundItemIndex >= 0) {
+            cartItems[foundItemIndex].quantity++;
+        } else {
+            const cartItem = {
+                id: item.id,
+                price: item.price,
+                name: item.title,
+                quantity: 1,
+                thumbnail: item.thumbnail,
+                stock: item.stock
+            }
+            cartItems.push(cartItem);
+        }
+
+    } catch (e) {
+        console.error(e);
+    }
 }
 
 //Button handling for item + and -, and trash button.
@@ -205,14 +208,37 @@ const addToCart = (id) => {
 //Create order confirmation pop-up or whatever with item handling.
 
 window.addEventListener("load", async () => {
-	try {
-		allProducts = await getData("https://dummyjson.com/products");
-		renderItems(allProducts);
-	} catch (e) {
-		console.error(e);
-	}
+    try {
+        allProducts = await getData("https://dummyjson.com/products");
+        renderItems(allProducts);
+    } catch (e) {
+        console.error(e);
+    }
 });
 
 filterCategory.addEventListener("change", updateProducts);
 inStock.addEventListener("change", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
+
+
+
+
+const closeCart = document.getElementById("closeCart")
+const cartSection = document.getElementById("cartSection")
+const cartOverlay = document.getElementById("cartOverlay")
+
+// Öppna varukorgen med eventlistener på cartToggle, lägg till klassen "active" på cartSection och cartOverlay
+cartBtnEl.addEventListener("click", () => {
+    cartSection.classList.add("active")
+    cartOverlay.classList.add("active")
+})
+// Stäng varukorgen med eventlistener på closeCart, ta bort klassen "active" på cartSection och cartOverlay
+closeCart.addEventListener("click", () => {
+    cartSection.classList.remove("active")
+    cartOverlay.classList.remove("active")
+})
+// Stäng genom att klicka utanför  med eventlistener på cartOverlay, ta bort klassen "active" på cartSection och cartOverlay
+cartOverlay.addEventListener("click", () => {
+    cartSection.classList.remove("active")
+    cartOverlay.classList.remove("active")
+})
