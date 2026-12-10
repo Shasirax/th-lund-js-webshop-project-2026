@@ -19,3 +19,9 @@ RESPONSIBILITIES:
 - Shown on the cards:
 -> Simple card: Image, title, tags, price, stock if out
 -> Advanced card: Description, price, brand, mean review nr, stock nr, image (sku if time)
+
+LEFT TO DO
+- Search function (Juna)
+- Cart +/-/trash (Felix/Pernilla)
+- Styling (Pernilla)
+- Popup when order is done + order confirmation (Elias)
