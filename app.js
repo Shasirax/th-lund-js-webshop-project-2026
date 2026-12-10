@@ -153,15 +153,18 @@ const updateProducts = () => {
     return matches;
   });
   
+  productsFound(result);
+  
+  renderItems(result);
+};
+
+const productsFound = (result) => {
   if (result.length > 0) {
     productsFoundEl.textContent = `Products found: ${result.length}`;
   } else {
     productsFoundEl.textContent = `No products found`;
   }
-  
-  
-  renderItems(result);
-};
+}
 
 let cartItems = [];
 
@@ -260,6 +263,7 @@ window.addEventListener("load", async () => {
     syncLocalstorage("get")
     renderCart()
     allProducts = await getData("https://dummyjson.com/products");
+    productsFound(allProducts);
     renderItems(allProducts);
   } catch (e) {
     console.error(e);
