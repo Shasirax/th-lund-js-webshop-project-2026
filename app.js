@@ -152,14 +152,13 @@ const updateProducts = () => {
     const matches = item.title.toLowerCase().includes(searchFilter);
     return matches;
   });
-  
+
   if (result.length > 0) {
     productsFoundEl.textContent = `Products found: ${result.length}`;
   } else {
     productsFoundEl.textContent = `No products found`;
   }
-  
-  
+
   renderItems(result);
 };
 
@@ -231,34 +230,38 @@ const addToCart = (id) => {
     }
   } catch (e) {
     console.error(e);
-  }finally{
+  } finally {
     renderCart();
-    syncLocalstorage("set")
+    syncLocalstorage("set");
   }
 };
 
 const orderAlert = () => {
-    orderPopup.classList.add("is-visible")
-    setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
-}
-const syncLocalstorage = (mode) =>{
-    switch(mode){
-        case "get":
-            let loadedCartData = localStorage.getItem("cart")
-            cartItems = loadedCartData === null ? [] : JSON.parse(loadedCartData) 
-            break
-        case "set":
-            localStorage.setItem("cart", JSON.stringify(cartItems))
-            break
-        default:
-            break
-    }
-}
+  orderPopup.classList.add("is-visible");
+  setTimeout(() => {
+    orderPopup.classList.remove("is-visible");
+  }, 4000);
+};
+const syncLocalstorage = (mode) => {
+  switch (mode) {
+    case "get":
+      let loadedCartData = localStorage.getItem("cart");
+      const parsedCart = loadedCartData ? JSON.parse(loadedCartData) : [];
+
+      cartItems = Array.isArray(parsedCart) ? parsedCart : [];
+      break;
+    case "set":
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      break;
+    default:
+      break;
+  }
+};
 
 window.addEventListener("load", async () => {
   try {
-    syncLocalstorage("get")
-    renderCart()
+    syncLocalstorage("get");
+    renderCart();
     allProducts = await getData("https://dummyjson.com/products");
     renderItems(allProducts);
   } catch (e) {
@@ -317,6 +320,6 @@ cartItemsEl.addEventListener("click", (event) => {
     cartItems.splice(cartItems.indexOf(item), 1);
   }
 
-  renderCart()
-  syncLocalstorage("set")
+  renderCart();
+  syncLocalstorage("set");
 });
