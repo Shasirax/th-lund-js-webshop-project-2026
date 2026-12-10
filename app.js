@@ -9,6 +9,22 @@ const cartItemsEl = document.getElementById("cart-items");
 const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
 
+const getData = async (url) => {
+	try {
+		const response = await fetch(url);
+		
+		if (!response.ok) {
+			throw new Error(`${response.status}: ${response.statusText}`);
+		}
+		
+		const data = await response.json();
+		return data;
+		
+	} catch (e) {
+		console.error(e);
+	}
+}
+
 const products = [
     {
         id: 1,
