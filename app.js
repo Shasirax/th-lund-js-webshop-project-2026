@@ -170,21 +170,21 @@ const renderCart = () => {
       card.innerHTML = `
 				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}"></img>
         <div class="cart-title">
-        	<p class="item-title">${item.title}</p> //Upper row
+        	<p class="item-title">Title: ${item.title}</p> <!-- Upper row -->
         </div>
         <div class="cart-under">
-	        <p class="item-price">${item.price}</p> //Under price, to the left
-	        <p class="item-total-price">${item.totalPrice}</p> //Lower row, to the left
+	        <p class="item-price">Price: ${item.price}</p> <!-- Under price, to the left -->
+	        <p class="item-total-price">Total price: ${item.totalPrice}</p> <!-- Lower row, to the left -->
         </div>
         <div class="cart-quantity-control">
         	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
-        	<p class="item-quantity">${item.quantity}</p> //Quantity
+        	<span class="item-quantity">${item.quantity}</span> <!-- Quantity -->
         	<button class="item-plus-button" data-id="${item.id}" type="button">+</button>
 	        <button class="item-trash-button" data-id="${item.id}" type="button">🗑️</button>
 				</div>`;
       cartItemsEl.appendChild(card);
     });
-    cartSummaryEl.textContent = cartTotal.toFixed(2);
+    cartSummaryEl.textContent = `Total: ${cartTotal.toFixed(2)}`;
     cartCountEl.textContent = cartQuantity;
   } catch (e) {
     console.error(e);
@@ -204,7 +204,7 @@ const addToCart = (id) => {
       const cartItem = {
         id: item.id,
         price: item.price,
-        name: item.title,
+        title: item.title,
         quantity: 1,
         thumbnail: item.thumbnail,
         stock: item.stock,
