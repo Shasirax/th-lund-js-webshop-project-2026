@@ -82,7 +82,7 @@ const renderItems = (list) => {
                         <p class="large-card-description">${product.description}</p>
                         <p class="large-card-price">${product.price}$</p>
                         <p class="large-card-stock">Stock: ${product.stock}</p>
-                        <p class="large-card-rating">Rating: ${product.review}</p>
+                        <p class="large-card-rating">Rating: ${product.rating}</p>
                         <p class="large-card-sku">SKU: ${product.sku}</p>
                         <button class="large-card-order card-button ${inStock ? "" : "disabled"}" value=${product.id}>Add To Cart</button>
                     </div>
