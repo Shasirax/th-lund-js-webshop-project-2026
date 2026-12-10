@@ -8,6 +8,8 @@ const cartSidebarEl = document.getElementById("cart-sidebar");
 const cartItemsEl = document.getElementById("cart-items");
 const cartSummaryEl = document.getElementById("cart-summary");
 const cartOrderBtn = document.getElementById("cart-order-btn");
+const closeCart = document.getElementById("close-cart");
+const cartOverlay = document.getElementById("cart-overlay");
 
 let allProducts = [];
 
@@ -217,12 +219,6 @@ filterCategory.addEventListener("change", updateProducts);
 inStock.addEventListener("change", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
 
-
-
-
-const closeCart = document.getElementById("closeCart")
-const cartSection = document.getElementById("cartSection")
-const cartOverlay = document.getElementById("cartOverlay")
 
 // Öppna varukorgen med eventlistener på cartToggle, lägg till klassen "active" på cartSection och cartOverlay
 cartBtnEl.addEventListener("click", () => {
