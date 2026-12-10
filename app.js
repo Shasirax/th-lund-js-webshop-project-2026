@@ -268,8 +268,8 @@ window.addEventListener("load", async () => {
     renderCart();
     allProducts = await getData("https://dummyjson.com/products");
     foundAmount(allProducts);
-    updateProducts();
     renderItems(allProducts);
+    updateProducts();
   } catch (e) {
     console.error(e);
   }
