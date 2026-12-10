@@ -12,6 +12,8 @@ const cartOrderBtn = document.getElementById("cart-order-btn");
 const closeCart = document.getElementById("close-cart");
 const cartOverlay = document.getElementById("cart-overlay");
 const orderPopup = document.querySelector(".order-popup")
+const productsFoundEl = document.getElementById("products-found");
+const errorMessageFoundEl = document.getElementById("error-message-found");
 
 let allProducts = [];
 
@@ -148,7 +150,14 @@ const updateProducts = () => {
     const matches = item.title.toLowerCase().includes(searchFilter);
     return matches;
   });
-
+  
+  if (result.length > 0) {
+    productsFoundEl.textContent = `Products found: ${result.length}`;
+  } else {
+    productsFoundEl.textContent = `No products found`;
+  }
+  
+  
   renderItems(result);
 };
 
@@ -168,23 +177,23 @@ const renderCart = () => {
       const card = document.createElement("div");
       card.classList.add("cartItem");
       card.innerHTML = `
-				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}"></img>
+				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}">
         <div class="cart-title">
-        	<p class="item-title">${item.title}</p> //Upper row
+        	<p class="item-title">Title: ${item.title}</p> <!-- Upper row -->
         </div>
         <div class="cart-under">
-	        <p class="item-price">${item.price}</p> //Under price, to the left
-	        <p class="item-total-price">${item.totalPrice}</p> //Lower row, to the left
+	        <p class="item-price">Price: ${item.price}</p> <!-- Under price, to the left -->
+	        <p class="item-total-price">Item total: ${item.totalPrice.toFixed(2)}</p> <!-- Lower row, to the left -->
         </div>
         <div class="cart-quantity-control">
         	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
-        	<p class="item-quantity">${item.quantity}</p> //Quantity
+        	<span class="item-quantity">${item.quantity}</span> <!-- Quantity -->
         	<button class="item-plus-button" data-id="${item.id}" type="button">+</button>
 	        <button class="item-trash-button" data-id="${item.id}" type="button">🗑️</button>
 				</div>`;
       cartItemsEl.appendChild(card);
     });
-    cartSummaryEl.textContent = cartTotal.toFixed(2);
+    cartSummaryEl.textContent = `Cart total: ${cartTotal.toFixed(2)}`;
     cartCountEl.textContent = cartQuantity;
   } catch (e) {
     console.error(e);
@@ -193,18 +202,16 @@ const renderCart = () => {
 
 const addToCart = (id) => {
   try {
-    const item = allProducts.find((e) => e.id === id);
-    const foundItemIndex = cartItems.indexOf(
-      cartItems.find((item) => item.id === id),
-    );
-
-    if (foundItemIndex >= 0) {
-      cartItems[foundItemIndex].quantity++;
+        const foundItem = cartItems.find((item) => item.id === id)
+    
+    if (foundItem) {
+      foundItem.quantity++;
     } else {
+            const item = allProducts.find((e) => e.id === id);
       const cartItem = {
         id: item.id,
         price: item.price,
-        name: item.title,
+        title: item.title,
         quantity: 1,
         thumbnail: item.thumbnail,
         stock: item.stock,
@@ -236,10 +243,6 @@ const syncLocalstorage = (mode) =>{
             break
     }
 }
-
-//Button handling for item + and -, and trash button.
-//Update item quantity, total and summary
-//Create order confirmation pop-up or whatever with item handling.
 
 window.addEventListener("load", async () => {
   try {

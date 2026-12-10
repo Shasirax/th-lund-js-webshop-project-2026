@@ -58,17 +58,19 @@
       <div class="control-item">
         <label for="sort-items">Sortera</label>
         <select id="sort-items">
-          <option value="normal">Standard</option>
-          <option value="title-up">Namn: A-Ö</option>
-          <option value="title-down">Namn: Ö-A</option>
-          <option value="price-up">Pris: Lågt till högt</option>
-          <option value="price-down">Pris: Högt till lågt</option>
-          <option value="rating-up">Betyg: Lågt till högt</option>
-          <option value="rating-down">Betyg: Högt till lågt</option>
+            <option value="normal">Standard</option>
+            <option value="title-up">Namn: A-Ö</option>
+            <option value="title-down">Namn: Ö-A</option>
+            <option value="price-up">Pris: Lågt till högt</option>
+            <option value="price-down">Pris: Högt till lågt</option>
+            <option value="rating-up">Betyg: Lågt till högt</option>
+            <option value="rating-down">Betyg: Högt till lågt</option>
         </select>
         <!-- SÖK -->
-         <label for="search-input">🔎</label>
-         <input type="text" id="search-input" placeholder="Sök...">
+          <label for="search-input">🔎</label>
+	      <input type="text" id="search-input" placeholder="Sök...">
+	      <p id="error-message-found"></p>
+	      <p id="products-found">0</p>
       </div>
 </div>
 
