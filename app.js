@@ -104,8 +104,8 @@ const updateProducts = () => {
 	//Filtrering
 	result = result.filter((item) => {
 		const filtered =
-			filterCategory.value === item.category || filterCategory.value === "All";
-		const stocked = !inStock.checked || item.inStock;
+			filterCategory.value === item.category || filterCategory.value === "all";
+		const stocked = !inStock.checked || item.stock;
 		
 		return filtered && stocked;
 	});
@@ -113,10 +113,10 @@ const updateProducts = () => {
 	//Sortering
 	switch (sortSelect.value) {
 		case "title-up":
-			result.sort((a, b) => a.name.localeCompare(b.name, "sv"))
+			result.sort((a, b) => a.title.localeCompare(b.title, "sv"))
 			break;
 		case "title-down":
-			result.sort((a, b) => b.name.localeCompare(a.name, "sv"))
+			result.sort((a, b) => b.title.localeCompare(a.title, "sv"))
 			break;
 		case "price-up":
 			result.sort((a, b) => a.price - b.price)
