@@ -184,7 +184,7 @@ const renderCart = () => {
       card.innerHTML = `
 				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}">
         <div class="cart-title">
-        	<p class="item-title">Title: ${item.title}</p> <!-- Upper row -->
+        	<p class="item-title">${item.title}</p> <!-- Upper row -->
         </div>
         <div class="cart-under">
 	        <p class="item-price">Price: ${item.price}</p> <!-- Under price, to the left -->
