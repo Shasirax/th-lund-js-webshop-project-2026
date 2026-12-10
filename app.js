@@ -152,7 +152,7 @@ const updateProducts = () => {
   renderItems(result);
 };
 
-const cartItems = [];
+let cartItems = [];
 
 const renderCart = () => {
   cartItemsEl.innerHTML = "";
@@ -213,13 +213,28 @@ const addToCart = (id) => {
     }
   } catch (e) {
     console.error(e);
+  }finally{
+    renderCart();
+    syncLocalstorage("set")
   }
-  renderCart();
 };
 
 const orderAlert = () => {
     orderPopup.classList.add("is-visible")
     setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
+}
+const syncLocalstorage = (mode) =>{
+    switch(mode){
+        case "get":
+            let loadedCartData = localStorage.getItem("cart")
+            cartItems = JSON.parse(loadedCartData)
+            break
+        case "set":
+            localStorage.setItem("cart", JSON.stringify(cartItems))
+            break
+        default:
+            break
+    }
 }
 
 //Button handling for item + and -, and trash button.
@@ -228,6 +243,8 @@ const orderAlert = () => {
 
 window.addEventListener("load", async () => {
   try {
+    syncLocalstorage("get")
+    renderCart()
     allProducts = await getData("https://dummyjson.com/products");
     renderItems(allProducts);
   } catch (e) {
@@ -285,4 +302,5 @@ item.quantity --
   }
 
   renderCart()
+  syncLocalstorage("set")
 });
