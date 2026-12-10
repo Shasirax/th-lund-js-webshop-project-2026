@@ -81,7 +81,7 @@ const renderItems = (list) => {
                     <img class="large-card-image" src="${product.thumbnail}" alt="Product image">
                     <div class="large-card-content">
                         <h2 class="large-card-title">${product.title}</h2>
-                        <p class="large-card-brand">${product.brand}</p>
+                        <p class="large-card-brand">${product.brand !== undefined ? product.brand : "Unbranded"}</p>
                         <p class="large-card-description">${product.description}</p>
                         <p class="large-card-price">${product.price}$</p>
                         <p class="large-card-stock">Stock: ${product.stock}</p>
