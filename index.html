@@ -1,42 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-	<title>Grupp Awesome Yeahs examination</title>
-	<link href="style.css" rel="stylesheet"/>
-</head>
-<body>
-	
-<div class="order-popup">
-	<p>🎉Order Placed🎉</p>
-</div>
-	<header>
-  <h1>Grupp Awesome Yeahs shop</h1>
-    <button class="btn cart-btn" id="cart-btn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grupp Awesome Yeahs examination</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="order-popup">
+      <p>🎉Order Placed🎉</p>
+    </div>
+    <header>
+      <h1>Grupp Awesome Yeahs shop</h1>
+      <button class="btn cart-btn" id="cart-btn">
         🛒
         <sup id="cart-count">0</sup>
-    </button>
-
-
-</header>
+      </button>
+    </header>
 
     <aside class="modal-hidden" id="cart-sidebar">
-        <div id="cart-heading">
-          <button class="close-cart" id="close-cart">X</button>
-            <h2>Your cart</h2>
-        </div>
-        <div id="cart-items"></div>
-        <p id="cart-summary"></p>
-        <button id="cart-order-btn" onclick="orderAlert()">Order</button>
+      <div id="cart-heading">
+        <button class="close-cart" id="close-cart">X</button>
+        <h2>Your cart</h2>
+      </div>
+      <div id="cart-items"></div>
+      <p id="cart-summary"></p>
+      <button id="cart-order-btn" onclick="orderAlert()">Order</button>
     </aside>
     <div id="order-confirmation"></div>
 
-      <div class="modal-hidden" id="cart-overlay"></div>
-  
+    <div class="modal-hidden" id="cart-overlay"></div>
 
-
-<div class="controls">
+    <div class="controls">
       <!-- FILTER -->
       <div class="control-item">
         <label for="filter-category">Category</label>
@@ -67,13 +62,15 @@
           <option value="rating-down">Rating: High to low</option>
         </select>
         <!-- SÖK -->
-         <label for="search-input">🔎</label>
-         <input type="text" id="search-input" placeholder="Search...">
+        <label for="search-input">🔎</label>
+        <input type="text" id="search-input" placeholder="Search..." />
+        <p id="error-message-found"></p>
+        <p id="products-found">0</p>
       </div>
-</div>
+    </div>
 
-<div id="card-container"></div>
+    <div id="card-container"></div>
 
-<script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>

@@ -12,6 +12,8 @@ const cartOrderBtn = document.getElementById("cart-order-btn");
 const closeCart = document.getElementById("close-cart");
 const cartOverlay = document.getElementById("cart-overlay");
 const orderPopup = document.querySelector(".order-popup");
+const productsFoundEl = document.getElementById("products-found");
+const errorMessageFoundEl = document.getElementById("error-message-found");
 
 let allProducts = [];
 
@@ -150,11 +152,18 @@ const updateProducts = () => {
     const matches = item.title.toLowerCase().includes(searchFilter);
     return matches;
   });
-
+  
+  if (result.length > 0) {
+    productsFoundEl.textContent = `Products found: ${result.length}`;
+  } else {
+    productsFoundEl.textContent = `No products found`;
+  }
+  
+  
   renderItems(result);
 };
 
-const cartItems = [];
+let cartItems = [];
 
 const renderCart = () => {
   cartItemsEl.innerHTML = "";
@@ -222,23 +231,34 @@ const addToCart = (id) => {
     }
   } catch (e) {
     console.error(e);
+  }finally{
+    renderCart();
+    syncLocalstorage("set")
   }
-  renderCart();
 };
 
 const orderAlert = () => {
-  orderPopup.classList.add("is-visible");
-  setTimeout(() => {
-    orderPopup.classList.remove("is-visible");
-  }, 4000);
-};
-
-//Button handling for item + and -, and trash button.
-//Update item quantity, total and summary
-//Create order confirmation pop-up or whatever with item handling.
+    orderPopup.classList.add("is-visible")
+    setTimeout(() => {orderPopup.classList.remove("is-visible")}, 4000)
+}
+const syncLocalstorage = (mode) =>{
+    switch(mode){
+        case "get":
+            let loadedCartData = localStorage.getItem("cart")
+            cartItems = JSON.parse(loadedCartData)
+            break
+        case "set":
+            localStorage.setItem("cart", JSON.stringify(cartItems))
+            break
+        default:
+            break
+    }
+}
 
 window.addEventListener("load", async () => {
   try {
+    syncLocalstorage("get")
+    renderCart()
     allProducts = await getData("https://dummyjson.com/products");
     renderItems(allProducts);
   } catch (e) {
@@ -297,5 +317,6 @@ cartItemsEl.addEventListener("click", (event) => {
     cartItems.splice(cartItems.indexOf(item), 1);
   }
 
-  renderCart();
+  renderCart()
+  syncLocalstorage("set")
 });
