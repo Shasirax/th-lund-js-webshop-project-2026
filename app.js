@@ -168,7 +168,7 @@ const renderCart = () => {
       const card = document.createElement("div");
       card.classList.add("cartItem");
       card.innerHTML = `
-				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}"></img>
+				<img class="item-cart-image" alt="Picture of ${item.title}" src="${item.thumbnail}">
         <div class="cart-title">
         	<p class="item-title">Title: ${item.title}</p> <!-- Upper row -->
         </div>
