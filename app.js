@@ -14,10 +14,13 @@ const cartOverlay = document.getElementById("cart-overlay");
 const orderPopup = document.querySelector(".order-popup");
 const productsFoundEl = document.getElementById("products-found");
 const errorMessageFoundEl = document.getElementById("error-message-found");
+const loaderEl = document.getElementById("loader");
 
 let allProducts = [];
 
 const getData = async (url) => {
+  loaderEl.classList.remove("modal-hidden");
+  
   try {
     const response = await fetch(url);
 
@@ -26,9 +29,13 @@ const getData = async (url) => {
     }
 
     const data = await response.json();
+    
     return data.products;
+    
   } catch (e) {
     console.error(e);
+  } finally {
+    loaderEl.classList.add("modal-hidden");
   }
 };
 
@@ -328,4 +335,16 @@ cartItemsEl.addEventListener("click", (event) => {
 
   renderCart();
   syncLocalstorage("set");
+});
+
+// Mörkt läge: växla klassen "dark" på <html> och spara valet i localStorage
+const themeBtn = document.getElementById("theme-btn");
+
+if (localStorage.getItem("theme") === "dark") {
+  document.documentElement.classList.add("dark");
+}
+
+themeBtn.addEventListener("click", () => {
+  const isDark = document.documentElement.classList.toggle("dark");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
 });

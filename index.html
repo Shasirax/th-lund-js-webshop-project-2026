@@ -12,6 +12,7 @@
     </div>
     <header>
       <h1>Grupp Awesome Yeahs shop</h1>
+	    <button class="btn" id="theme-btn" aria-label="Toggle dark mode">⏾/☀︎</button>
       <button class="btn cart-btn" id="cart-btn">
         🛒
         <sup id="cart-count">0</sup>
@@ -19,6 +20,7 @@
     </header>
 
     <aside class="modal-hidden" id="cart-sidebar">
+	    
       <div id="cart-heading">
         <button class="close-cart" id="close-cart">X</button>
         <h2>Your cart</h2>
@@ -64,11 +66,12 @@
         <!-- SÖK -->
         <label for="search-input">🔎</label>
         <input type="text" id="search-input" placeholder="Search..." />
-        <p id="error-message-found"></p>
+	      <p id="error-message-found"></p>
         <p id="products-found"></p>
       </div>
     </div>
-
+    
+    <div id="loader" class="modal-hidden loader"></div>
     <div id="card-container"></div>
 
     <script src="app.js"></script>
