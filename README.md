@@ -2,6 +2,22 @@
 
 Group Amazing Yeah 
 
+- FETCH
+
+- TRY CATCH
+
+- RENDER CARDS
+
+- SEARCH
+
+- FILTER
+
+- SORT
+
+- SHOPPING CART
+
+- GIT HANDLING
+
 RESPONSIBILITIES:
 - Structure in html and read-me: Juna
 - Styling in CSS (with AI): Pernilla
@@ -23,3 +39,4 @@ RESPONSIBILITIES:
 LEFT TO DO
 - Make HTML look nice (Juna)
 - Make code look nice (Elias)
+- Motivate technical choices in the READ ME (Everyone)
