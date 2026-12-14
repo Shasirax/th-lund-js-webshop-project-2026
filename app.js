@@ -35,6 +35,7 @@ const getData = async (url) => {
     
   } catch (e) {
     console.error(e);
+    errorMessageFoundEl.textContent = e;
   } finally {
     loaderEl.classList.add("modal-hidden");
   }
@@ -81,7 +82,7 @@ const renderItems = (list) => {
                     <img class="small-card-image" src="${product.thumbnail}" alt="Product image">
                     <div class="small-card-content">
                         <h3 class="small-card-title">${product.title}</h3>
-                        <p class="small-card-price">${product.price}$</p>
+                        <p class="small-card-price">$${product.price}</p>
                         <P class="small-card-stock">In stock: ${inStock ? "✅" : "❌"}</p>
                         <div class="small-card-button-container">
                             <button class="small-card-button card-button" value=${product.id}>View details</button>
@@ -98,7 +99,7 @@ const renderItems = (list) => {
                             <h2 class="large-card-title">${product.title}</h2>
                             <p class="large-card-brand">${product.brand !== undefined ? product.brand : "Unbranded"}</p>
                             <p class="large-card-description">${product.description}</p>
-                            <p class="large-card-price">${product.price}$</p>
+                            <p class="large-card-price">$${product.price}</p>
                             <p class="large-card-stock">Stock: ${product.stock}</p>
                             <p class="large-card-rating">Rating: ${product.rating}</p>
                             <p class="large-card-sku">SKU: ${product.sku}</p>
@@ -202,8 +203,8 @@ const renderCart = () => {
         	<p class="item-title">${item.title}</p> <!-- Upper row -->
         </div>
         <div class="cart-under">
-	        <p class="item-price">Price: ${item.price}</p> <!-- Under price, to the left -->
-	        <p class="item-total-price">Item total: ${item.totalPrice.toFixed(2)}</p> <!-- Lower row, to the left -->
+	        <p class="item-price">Price: $${item.price}</p> <!-- Under price, to the left -->
+	        <p class="item-total-price">Item total: $${item.totalPrice.toFixed(2)}</p> <!-- Lower row, to the left -->
         </div>
         <div class="cart-quantity-control">
         	<button class="item-minus-button" data-id="${item.id}" type="button">-</button>
@@ -213,7 +214,7 @@ const renderCart = () => {
 				</div>`;
       cartItemsEl.appendChild(card);
     });
-    cartSummaryEl.textContent = `Cart total: ${cartTotal.toFixed(2)}`;
+    cartSummaryEl.textContent = `Cart total: $${cartTotal.toFixed(2)}`;
     cartCountEl.textContent = cartQuantity;
   } catch (e) {
     console.error(e);
@@ -255,7 +256,7 @@ const addToCart = (id) => {
   }
 };
 
-const orderAlert = () => {
+const handleOrder = () => {
   if(cartItems.length < 1) {
     orderFailedPopup.classList.add("is-visible")
       setTimeout(() => {
