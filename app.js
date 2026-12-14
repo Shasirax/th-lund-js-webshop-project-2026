@@ -248,11 +248,23 @@ const addToCart = (id) => {
 };
 
 const orderAlert = () => {
+  if(cartItems.length < 1) {
+    orderFailedPopup.classList.add("is-visible")
+      setTimeout(() => {
+    orderFailedPopup.classList.remove("is-visible");
+  }, 4000);
+  return
+    }
   orderPopup.classList.add("is-visible");
+  cartItems.length = 0
+  syncLocalstorage("set")
+  renderCart()
   setTimeout(() => {
     orderPopup.classList.remove("is-visible");
   }, 4000);
+  
 };
+
 const syncLocalstorage = (mode) => {
   switch (mode) {
     case "get":
