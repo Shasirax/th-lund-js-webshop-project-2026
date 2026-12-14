@@ -21,6 +21,11 @@ RESPONSIBILITIES:
 -> Advanced card: Description, price, brand, mean review nr, stock nr, image (sku if time)
 
 LEFT TO DO
-- Styling (Pernilla)
 - Make HTML look nice (Juna)
 - Make code look nice (Elias)
+- Darkmode (Felix)
+- Loading status (Felix)
+- Categories on the cards (Elias)
+- Click outside the detailed cards removes the detailed cards
+- Shopping cart cleared when ordered (Pernilla)
+- All comments changed to English (Juna in HTML, Elias in JS, Pernilla in CSS)
