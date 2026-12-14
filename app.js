@@ -60,21 +60,22 @@ const renderItems = (list) => {
       let inStock = product.stock > 0;
 
       /*
-            ternary operator:
-            condition ? ifTrue : ifFalse
-            exempel:
-    
-            inStock = true
-            inStock ? console.log("True :)") : console.log("False :(")
-            
-            koden ovan hade loggat "True :)"
-    
-            ternary operators returnar värdet utan ett return statement;
-    
-            let message = inStock ? "True :)" : "False :("
-            
-            "console.log(message)" hade loggat "True :)"
-            */
+      ternary operator:
+      condition ? ifTrue : ifFalse
+      exempel:
+
+      inStock = true
+      inStock ? console.log("True :)") : console.log("False :(")
+      
+      koden ovan hade loggat "True :)"
+
+      ternary operators returnar värdet utan ett return statement;
+
+      let message = inStock ? "True :)" : "False :("
+      
+      "console.log(message)" hade loggat "True :)"
+      */
+
       card.innerHTML = `
                 <div class="small-card">
                     <img class="small-card-image" src="${product.thumbnail}" alt="Product image">
@@ -116,6 +117,12 @@ const renderItems = (list) => {
     console.error(error);
   }
 };
+
+cardContainer.addEventListener("click", (event) => {
+  if (event.target.classList.contains("modal-overlay")) {
+    event.target.classList.add("modal-hidden");
+  }
+});
 
 const updateProducts = () => {
   let result = [...allProducts];
@@ -300,21 +307,15 @@ inStock.addEventListener("change", updateProducts);
 sortSelect.addEventListener("change", updateProducts);
 searchInput.addEventListener("input", updateProducts);
 
-// Öppna varukorgen med eventlistener på cartToggle, lägg till klassen "active" på cartSection och cartOverlay
-cartBtnEl.addEventListener("click", () => {
+const toggleSidebar = () => {
   cartSidebarEl.classList.toggle("modal-hidden");
   cartOverlay.classList.toggle("modal-hidden");
-});
-// Stäng varukorgen med eventlistener på closeCart, ta bort klassen "active" på cartSection och cartOverlay
-closeCart.addEventListener("click", () => {
-  cartSidebarEl.classList.toggle("modal-hidden");
-  cartOverlay.classList.toggle("modal-hidden");
-});
-// Stäng genom att klicka utanför  med eventlistener på cartOverlay, ta bort klassen "active" på cartSection och cartOverlay
-cartOverlay.addEventListener("click", () => {
-  cartSidebarEl.classList.toggle("modal-hidden");
-  cartOverlay.classList.toggle("modal-hidden");
-});
+}
+
+// Handles showing/hiding the cart sidebar
+cartBtnEl.addEventListener("click",toggleSidebar);
+closeCart.addEventListener("click",toggleSidebar);
+cartOverlay.addEventListener("click",toggleSidebar);
 
 cartItemsEl.addEventListener("click", (event) => {
   const itemId = Number(event.target.dataset.id);
@@ -350,7 +351,7 @@ cartItemsEl.addEventListener("click", (event) => {
   syncLocalstorage("set");
 });
 
-// Mörkt läge: växla klassen "dark" på <html> och spara valet i localStorage
+// DarkMode implementation
 const themeBtn = document.getElementById("theme-btn");
 
 if (localStorage.getItem("theme") === "dark") {
