@@ -23,4 +23,3 @@ RESPONSIBILITIES:
 LEFT TO DO
 - Make HTML look nice (Juna)
 - Make code look nice (Elias)
-- All comments changed to English (Juna in HTML, Elias in JS, Pernilla in CSS)
