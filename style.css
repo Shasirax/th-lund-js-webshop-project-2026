@@ -53,6 +53,28 @@
 }
 
 
+.loader {
+  border: 16px solid #f3f3f3; /* Light grey */
+  border-top: 16px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  animation: spin 2s linear infinite;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: var(--z-popup);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#loader.modal-hidden {
+  display: none;
+}
+
 /* ---------- 2. Bas och återanvändbara regler ---------- */
 *,
 *::before,
@@ -692,4 +714,19 @@ label[for="search-input"] {
   .order-popup {
     transition: none;
   }
+}
+/* ---------- 10. Mörkt läge ---------- */
+/* Skriver bara över färgvariablerna; alla regler ovan används oförändrade. */
+.dark {
+  --color-bg: #161615;
+  --color-surface: #222221;
+  --color-border: #3a3a38;
+  --color-border-strong: #7a7a76;
+  --color-text: #ececea;
+  --color-muted: #a8a8a4;
+  --color-primary: #ececea;
+  --color-primary-hover: #c8c8c4;
+  --color-on-primary: #161615;
+  --color-backdrop: rgb(0 0 0 / 65%);
+  color-scheme: dark;
 }
