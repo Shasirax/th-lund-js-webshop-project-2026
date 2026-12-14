@@ -256,7 +256,7 @@ const addToCart = (id) => {
   }
 };
 
-const orderAlert = () => {
+const handleOrder = () => {
   if(cartItems.length < 1) {
     orderFailedPopup.classList.add("is-visible")
       setTimeout(() => {
