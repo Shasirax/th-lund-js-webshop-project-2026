@@ -15,6 +15,7 @@ const orderPopup = document.querySelector(".order-popup");
 const productsFoundEl = document.getElementById("products-found");
 const errorMessageFoundEl = document.getElementById("error-message-found");
 const loaderEl = document.getElementById("loader");
+const orderFailedPopup = document.querySelector(".order-failed-popup")
 
 let allProducts = [];
 
