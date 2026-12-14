@@ -35,6 +35,7 @@ const getData = async (url) => {
     
   } catch (e) {
     console.error(e);
+    errorMessageFoundEl.textContent = e;
   } finally {
     loaderEl.classList.add("modal-hidden");
   }
