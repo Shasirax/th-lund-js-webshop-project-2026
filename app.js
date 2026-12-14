@@ -15,6 +15,7 @@ const orderPopup = document.querySelector(".order-popup");
 const productsFoundEl = document.getElementById("products-found");
 const errorMessageFoundEl = document.getElementById("error-message-found");
 const loaderEl = document.getElementById("loader");
+const orderFailedPopup = document.querySelector(".order-failed-popup")
 
 let allProducts = [];
 
@@ -248,11 +249,23 @@ const addToCart = (id) => {
 };
 
 const orderAlert = () => {
+  if(cartItems.length < 1) {
+    orderFailedPopup.classList.add("is-visible")
+      setTimeout(() => {
+    orderFailedPopup.classList.remove("is-visible");
+  }, 4000);
+  return
+    }
   orderPopup.classList.add("is-visible");
+  cartItems.length = 0
+  syncLocalstorage("set")
+  renderCart()
   setTimeout(() => {
     orderPopup.classList.remove("is-visible");
   }, 4000);
+  
 };
+
 const syncLocalstorage = (mode) => {
   switch (mode) {
     case "get":

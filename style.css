@@ -673,6 +673,29 @@ label[for="search-input"] {
 
 /* ---------- 8. Orderbekräftelse ----------
    Dold tills app.js lägger till .is-visible                 */
+.order-failed-popup {
+  position: fixed;
+  top: var(--space-5);
+  left: 50%;
+  z-index: var(--z-popup);
+  width: min(22rem, calc(100% - 2rem));
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -1rem);
+}
+
+.order-failed-popup.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 .order-popup {
   position: fixed;
   top: var(--space-5);
