@@ -7,6 +7,7 @@ Group Amazing Yeah
 - TRY CATCH
 
 - RENDER CARDS
+The cards have 2 modes, small and modal. The switch between is done by setting the value of the "View details" button and the accessKey of the modal to the id of the item, then you use array.find where the accessKey and value is the same to know which modal to show. Find is used because you should only ever find one modal to target.
 
 - SEARCH
 
