@@ -119,6 +119,7 @@ const renderItems = (list) => {
   }
 };
 
+// If clicked outside of the modal, this eventlistener closes the modal.
 cardContainer.addEventListener("click", (event) => {
   if (event.target.classList.contains("modal-overlay")) {
     event.target.classList.add("modal-hidden");
