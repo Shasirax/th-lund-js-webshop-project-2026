@@ -9,12 +9,19 @@ Group Amazing Yeah
 - RENDER CARDS
 
 - SEARCH
+Nothing special here, we made sure to make the search function not case/space sensitive and then we used "includes" in the way we've previously learned.
 
 - FILTER
+We checked the mock data to see what categories the items had and since there wasn't a lot we made it possible to filter through all of them + the option to go back to viewing all items. As a bonus we added an option to see all that was in stock, although it was a bit of an overkill considering all items in the mock data were in stock anyway.
 
 - SORT
+We decided to sort by title, price and rating as those are the most common categories to care about when web shopping. We started with sorting by an if/else statement but changed to switch since it made more sense to use switch with 5+ different cases.
+
+To make it possible to be able to both search, filter and sort at the same time in a seamless way, we put them all in the same function (updateProducts) and rendered the cards in the end of that function rather than inside the search/filter/sort functions.
 
 - SHOPPING CART
+
+- ADDITIONAL FUNCTIONS
 
 - GIT HANDLING
 
