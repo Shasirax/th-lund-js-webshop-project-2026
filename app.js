@@ -19,7 +19,9 @@ const orderFailedPopup = document.querySelector(".order-failed-popup")
 
 let allProducts = [];
 
+//Fetch
 const getData = async (url) => {
+  //Loading indicator show
   loaderEl.classList.remove("modal-hidden");
   
   try {
@@ -36,7 +38,9 @@ const getData = async (url) => {
   } catch (e) {
     console.error(e);
     errorMessageFoundEl.textContent = e;
+    return [];
   } finally {
+    //Loading indicator hide
     loaderEl.classList.add("modal-hidden");
   }
 };
