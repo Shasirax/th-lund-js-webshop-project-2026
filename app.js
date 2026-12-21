@@ -16,6 +16,7 @@ const productsFoundEl = document.getElementById("products-found");
 const errorMessageFoundEl = document.getElementById("error-message-found");
 const loaderEl = document.getElementById("loader");
 const orderFailedPopup = document.querySelector(".order-failed-popup")
+const themeBtn = document.getElementById("theme-btn");
 
 let allProducts = [];
 
@@ -122,13 +123,6 @@ const renderItems = (list) => {
     console.error(error);
   }
 };
-
-// If clicked outside of the modal, this eventlistener closes the modal.
-cardContainer.addEventListener("click", (event) => {
-  if (event.target.classList.contains("modal-overlay")) {
-    event.target.classList.add("modal-hidden");
-  }
-});
 
 const updateProducts = () => {
   let result = [...allProducts];
@@ -308,20 +302,27 @@ window.addEventListener("load", async () => {
   }
 });
 
-filterCategory.addEventListener("change", updateProducts);
-inStock.addEventListener("change", updateProducts);
-sortSelect.addEventListener("change", updateProducts);
-searchInput.addEventListener("input", updateProducts);
-
 const toggleSidebar = () => {
   cartSidebarEl.classList.toggle("modal-hidden");
   cartOverlay.classList.toggle("modal-hidden");
 }
 
+filterCategory.addEventListener("change", updateProducts);
+inStock.addEventListener("change", updateProducts);
+sortSelect.addEventListener("change", updateProducts);
+searchInput.addEventListener("input", updateProducts);
+
 // Handles showing/hiding the cart sidebar
 cartBtnEl.addEventListener("click",toggleSidebar);
 closeCart.addEventListener("click",toggleSidebar);
 cartOverlay.addEventListener("click",toggleSidebar);
+
+// If clicked outside of the modal, this eventlistener closes the modal.
+cardContainer.addEventListener("click", (event) => {
+  if (event.target.classList.contains("modal-overlay")) {
+    event.target.classList.add("modal-hidden");
+  }
+});
 
 cartItemsEl.addEventListener("click", (event) => {
   const itemId = Number(event.target.dataset.id);
@@ -358,7 +359,6 @@ cartItemsEl.addEventListener("click", (event) => {
 });
 
 // DarkMode implementation
-const themeBtn = document.getElementById("theme-btn");
 
 if (localStorage.getItem("theme") === "dark") {
   document.documentElement.classList.add("dark");
