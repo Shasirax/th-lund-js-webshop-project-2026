@@ -48,7 +48,7 @@
 - ADDITIONAL FUNCTIONS
   - Felix and Elias write! 
   - Dark mode
-  - Local storage
+  - We decided to use localstorage "for the love of the game", the implementation is really quite simple, we either "get" the data stored there when you enter the site or we "set" the data every time we update the cart. We store the whole stringified cart in localstorage under the name "cart". We also have some code to prevent crashes if you haven't visited the site and initialized the "cart" item stored in there. It used to return null and crash the site but we have now created safeguards against that by verifying if the returned item is an array or not.
 - GIT HANDLING
   - Felix write!!!
 ___
@@ -67,7 +67,7 @@ ___
   - kebab-case in html/css, camelCase in js
   - Shown on the cards:
   
-  → Simple card: Image, title, tags, price, stock if out 
+  → Simple card: Image, title, price, stock if out 
   
   → Advanced card: Description, price, brand, mean review nr, stock nr, image (sku if time)
 ___
