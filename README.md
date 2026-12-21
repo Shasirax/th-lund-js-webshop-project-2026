@@ -34,20 +34,23 @@
 
 - PLUS AND MINUS BUTTONS
 
-- We used event delegation to handle the plus and minus buttons since the cart items are created dynamically. Instead of adding event listeners to each button individually, we listen for clicks on the parent element (cartItemsEl).
-- Each button has a data-id attribute containing the product ID, which allows us to identify which cart item should be updated.
-- When clicking the plus button, the quantity increases by one, as long as the product is still within its stock limit. When clicking the minus button, the quantity decreases by one. If the quantity reaches zero, the item is removed from the cart.
-- After each change, the cart is rendered again and the updated cart is saved to localStorage.
+  - We used event delegation to handle the plus and minus buttons since the cart items are created dynamically. Instead of adding event listeners to each button individually, we listen for clicks on the parent element (cartItemsEl).
+  - Each button has a data-id attribute containing the product ID, which allows us to identify which cart item should be updated.
+  - When clicking the plus button, the quantity increases by one, as long as the product is still within its stock limit. When clicking the minus button, the quantity decreases by one. If the quantity reaches zero, the item is removed from the cart.
+  - After each change, the cart is rendered again and the updated cart is saved to localStorage.
 
 - CSS STYLING
 
-- The styling was created with help from AI, with the goal of making the webshop look modern, clear and easy to use.
-- The CSS handles the layout, colors, spacing and responsive design of the website, making it work on different screen sizes.
-- We also used reusable classes, such as "modal-hidden", to hide and show elements when needed instead of having several different classes doing the same thing.
+  - The styling was created with help from AI, with the goal of making the webshop look modern, clear and easy to use.
+  - The CSS handles the layout, colors, spacing and responsive design of the website, making it work on different screen sizes.
+  - We also used reusable classes, such as "modal-hidden", to hide and show elements when needed instead of having several different classes doing the same thing.
 
 - ADDITIONAL FUNCTIONS
-
+  - Felix and Elias write! 
+  - Dark mode
+  - Local storage
 - GIT HANDLING
+  - Felix write!!!
 ___
 - RESPONSIBILITIES:
   - Structure in HTML and read-me: Juna
