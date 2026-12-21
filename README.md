@@ -7,9 +7,11 @@
   - When it runs it shows a loader on the website that is in general a hidden element. It then gets the data, saves it and parses it with .json(), all with await. 
   - It returns only the produced array of products and nothing else. 
   - Finally, it hides the loader. 
+
 - TRY CATCH
   - The fetch is also handling errors.
   - Try-catch is used to catch any errors in the fetch and provides the element errorMessageFoundEl/error-message-found with the corresponding error message from either the get or any other parsing error that may occur. 
+  
 - RENDER CARDS
   - The cards have 2 modes, small and modal. The switch between is done by setting the value of the "View details" button and the accessKey of the modal to the id of the item, then you use array. Find where the accessKey and value is the same to know which modal to show. Find is used because you should only ever find one modal to target.
 
@@ -70,6 +72,4 @@ ___
   → Advanced card: Description, price, brand, mean review nr, stock nr, image (sku if time)
 ___
 - LEFT TO DO
-  - Make HTML look nice (Juna)
-  - Make code look nice (Elias)
   - Motivate technical choices in the READ ME (Everyone)
