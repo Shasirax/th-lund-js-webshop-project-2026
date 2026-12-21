@@ -47,9 +47,9 @@
   - We also used reusable classes, such as "modal-hidden", to hide and show elements when needed instead of having several different classes doing the same thing.
 
 - ADDITIONAL FUNCTIONS
+  - We decided to use localstorage "for the love of the game", the implementation is really quite simple, we either "get" the data stored there when you enter the site or we "set" the data every time we update the cart. We store the whole stringified cart in localstorage under the name "cart". We also have some code to prevent crashes if you haven't visited the site and initialized the "cart" item stored in there. It used to return null and crash the site but we have now created safeguards against that by verifying if the returned item is an array or not.
   - As we were done with the page early and our eyes hurt as we were reading it, we decided to add a dark mode to it. This was mostly implemented using AI as the site had AI-driven CSS already. 
   - We also added an element for localstorage to handle dark mode so that the page remembers your choice.
-  - We decided to use localstorage "for the love of the game", the implementation is really quite simple, we either "get" the data stored there when you enter the site or we "set" the data every time we update the cart. We store the whole stringified cart in localstorage under the name "cart". We also have some code to prevent crashes if you haven't visited the site and initialized the "cart" item stored in there. It used to return null and crash the site but we have now created safeguards against that by verifying if the returned item is an array or not.
 - GIT HANDLING
   - GIT handling was a major part of this task for our group as we all decided to not use branches and all just push to main. All working against the same GitHub repo throughout the whole project.
   - Pushing was mostly done when in Discord meetings as we all had to help out to solve merge conflicts in code when everyone was writing in the same app.js file at the same time. We learnt a lot from this and by the end we were all versed at solving these conflicts by ourselves. 
