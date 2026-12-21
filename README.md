@@ -74,6 +74,8 @@ ___
   → Simple card: Image, title, price, stock if out 
   
   → Advanced card: Description, price, brand, mean review nr, stock nr, image (sku if time)
+
+We worked in a very structured way as a group and made sure that everyone had tasks to do and responsibilities for updating that part of the code if needed. All major decisions were discussed and decided in meetings we had planned throughout the project time and our timeline was set to be done by December 21 as we didn't want to work during the holidays. All this was talked about in our discord chat and feedback and questions about decisions were shared there as well.
 ___
 - LEFT TO DO
   - Get graded. (Ali)
